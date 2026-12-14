@@ -9,7 +9,7 @@ try {
     $portable = Join-Path (Resolve-Path .\obj).Path ('portable-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $portable | Out-Null
     try {
-        foreach ($file in 'Azimut.exe','README.md','maps/LICENSE.md','maps/CREDITS.txt','navigator/FloorCredits.txt','docs/route.png','docs/search.png') {
+        foreach ($file in 'Azimut.exe','README.md','maps/LICENSE.md','maps/CREDITS.txt','navigator/FloorCredits.txt','docs/azimut-route-b79b4188.png','docs/azimut-search-16673287.png') {
             $destination=Join-Path $portable $file
             New-Item -ItemType Directory -Force -Path (Split-Path $destination) | Out-Null
             Copy-Item -LiteralPath $file -Destination $destination
