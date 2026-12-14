@@ -189,6 +189,7 @@ namespace TarkovMinimap
             shortcut=(binding??"Трей").Replace(" ","");
             caption=side<330 || (side<385 && shortcut.Length>4)?"Игра":"Сквозные клики";
             keyWidth=TextRenderer.MeasureText(shortcut,Design.Mono).Width+9;
+            if(keyWidth>side-149) caption="";
             int width=TextRenderer.MeasureText(caption,Font).Width+6+keyWidth;
             Text=AccessibleName=caption+" · "+shortcut;
             SetBounds(right-width,9,width,32);

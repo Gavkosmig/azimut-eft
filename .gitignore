@@ -1,6 +1,11 @@
 /Azimut.exe
 /bin/
 /obj/
+/dist/
+/Data/
+/portable.flag
+/installed.flag
+*.exe.previous
 /.vs/
 /.idea/
 /.vscode/

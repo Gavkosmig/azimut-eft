@@ -7,7 +7,7 @@ using System.Windows.Forms;
 
 namespace TarkovMinimap
 {
-    internal sealed class Navigator : Form
+    internal sealed partial class Navigator : Form
     {
         private static readonly Color Ink = FieldTheme.Ink;
         private static readonly Color Surface = FieldTheme.Surface;
@@ -35,12 +35,12 @@ namespace TarkovMinimap
         private readonly HashSet<string> recorded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private ReplayWindow replay;
         private readonly Timer timer = new Timer { Interval = 1000 };
-        private readonly string settingsFile = Path.Combine(Environment.GetFolderPath(
-            Environment.SpecialFolder.LocalApplicationData), "TarkovAzimut", "settings.txt");
+        private readonly string settingsFile=Path.Combine(AppFiles.Profile,"settings.txt");
+        private readonly Shortcuts shortcuts=new Shortcuts(AppFiles.Profile);
+        private readonly Updates updates=new Updates();
         private string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
             "Escape from Tarkov", "Screenshots");
         private string mapKey = "customs";
-        private Keys hotkey = Keys.None;
         private enum MouseMode { Off, InGame, Always }
         private MouseMode mouseMode=MouseMode.InGame;
         private readonly string[] mouseModes={"Выкл.","В игре","Всегда"};
@@ -63,8 +63,6 @@ namespace TarkovMinimap
         [DllImport("user32.dll")] private static extern bool ReleaseCapture();
         [DllImport("user32.dll")] private static extern IntPtr SendMessage(IntPtr h,int msg,IntPtr w,IntPtr l);
 
-        [DllImport("user32.dll")] private static extern bool RegisterHotKey(IntPtr handle, int id, uint mods, int vk);
-        [DllImport("user32.dll")] private static extern bool UnregisterHotKey(IntPtr handle, int id);
         [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr window,out uint pid);
         [DllImport("user32.dll")] private static extern bool SetLayeredWindowAttributes(IntPtr window,uint key,byte alpha,uint flags);
@@ -161,6 +159,8 @@ namespace TarkovMinimap
             trayMenu.Items.Add(mouseMenu);
             trayMenu.Items.Add("План рейда · второй монитор",null,delegate {ShowBoard();});
             trayMenu.Items.Add("Настройки…",null,delegate {RestoreMap();ShowSettings();});
+            trayMenu.Items.Add("Горячие клавиши…",null,delegate {EditShortcuts(this);});
+            trayMenu.Items.Add("Обновления…",null,delegate {ShowUpdates(this);});
             trayMenu.Items.Add(new ToolStripSeparator());
             trayMenu.Items.Add("Выйти",null,delegate {Close();});
             trayMenu.Opening+=delegate(object sender,System.ComponentModel.CancelEventArgs e) {
@@ -260,20 +260,19 @@ namespace TarkovMinimap
             Shown += delegate {
                 started = true;
                 tray.Visible=true;
-                foreach (Keys key in new Keys[] {Keys.F9, Keys.F10, Keys.F11})
-                    if (RegisterHotKey(Handle, 1, 0x4000, (int)key)) { hotkey = key; break; }
-                if(RegisterHotKey(Handle,2,0x4000,(int)Keys.F8)) mouseShortcut="F8";
-                else if(RegisterHotKey(Handle,2,0x4002,(int)Keys.F8)) mouseShortcut="Ctrl + F8";
-                mouseMenu.ShortcutKeyDisplayString=mouseShortcut;
+                BindShortcuts();
                 ApplyTransparency();
                 UpdateMouseMode();
                 focusTimer.Enabled=mouseMode==MouseMode.InGame;
-                hints.SetToolTip(title,"Перетащи окно за рукоятку · "+hotkey);
                 feed.Reset(folder);
                 UpdateStatus();
                 timer.Start();
+                updates.Notify=delegate {
+                    if(!IsDisposed) tray.ShowBalloonTip(5000,"Азимут · обновление",updates.Status,ToolTipIcon.Info);
+                };
+                CheckAutomatically();
             };
-            timer.Tick += delegate { feed.Check(); SyncPeer(); UpdateStatus(); };
+            timer.Tick += delegate { feed.Check(); SyncPeer(); UpdateStatus(); CheckAutomatically(); };
         }
 
         private Label LabelAt(string text, int x, int y, int w, int h, float pixels, FontStyle style, Color color)
@@ -300,7 +299,7 @@ namespace TarkovMinimap
             {
                 string original = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                     "TarkovNavigator", "settings.txt");
-                string path = File.Exists(settingsFile) ? settingsFile : original;
+                string path = AppFiles.Portable || File.Exists(settingsFile) ? settingsFile : original;
                 if (!File.Exists(path)) return;
                 string[] lines = File.ReadAllLines(path);
                 if (lines.Length > 2 && Array.IndexOf(styles,lines[2])>=0) map.Style=Array.IndexOf(styles,lines[2]);
@@ -604,7 +603,7 @@ namespace TarkovMinimap
         {
             var dialog=new Form {Text="Азимут   /   Настройки",StartPosition=FormStartPosition.CenterParent,
                 FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,MinimizeBox=false,
-                AutoScaleMode=AutoScaleMode.None,AutoScroll=true,ClientSize=new Size(410,626)};
+                AutoScaleMode=AutoScaleMode.None,AutoScroll=true,ClientSize=new Size(410,645)};
             Design.Window(dialog);
             SettingLabel(dialog,"Миникарта",20,15,215,Design.Head,FieldTheme.Sand);
             var sizeText=SettingLabel(dialog,"",230,16,160,Design.Mono,Design.Mist);
@@ -674,12 +673,16 @@ namespace TarkovMinimap
                 {
                     e.Graphics.DrawLine(rule,124,268,390,268);
                     e.Graphics.DrawLine(rule,137,421,390,421);
-                    e.Graphics.DrawLine(rule,20,543,390,543);
+                    e.Graphics.DrawLine(rule,20,575,390,575);
                 }
             };
-            var quit=ButtonAt(dialog,"Выйти из Азимута",20,566,179,delegate {exitAction();dialog.Close();});
+            ButtonAt(dialog,"Горячие клавиши",20,530,179,delegate {
+                EditShortcuts(dialog);shortcut.Text=mouseShortcut??"Через меню в трее";
+            });
+            ButtonAt(dialog,"Обновления",209,530,181,delegate {ShowUpdates(dialog);});
+            var quit=ButtonAt(dialog,"Выйти из Азимута",20,590,179,delegate {exitAction();dialog.Close();});
             quit.ForeColor=FieldTheme.Quiet;
-            var done=ButtonAt(dialog,"Готово",209,566,181,dialog.Close);
+            var done=ButtonAt(dialog,"Готово",209,590,181,dialog.Close);
             done.BackColor=Design.Amber;
             dialog.CancelButton=done;
             dialog.AcceptButton=done;
@@ -789,7 +792,10 @@ namespace TarkovMinimap
             int w = expanded ? fullWidth : 126;
             panel.Visible = expanded;
             reopen.Visible = !expanded;
-            reopen.Text = hotkey == Keys.None ? "Азимут" : "Азимут     " + hotkey;
+            reopen.Text = shortcuts.Active[0]==Keys.None ? "Азимут" : "Азимут   "+Shortcuts.Format(shortcuts.Active[0]);
+            int collapsedWidth=Math.Max(126,TextRenderer.MeasureText(reopen.Text,Design.Strong).Width+22);
+            reopen.Width=collapsedWidth;
+            if(!expanded) w=collapsedWidth;
             int height=expanded ? fullHeight : 30;
             int x=positioned ? Math.Max(area.Left,Math.Min(Left,area.Right-w)) : area.Right-w-12;
             int y=positioned ? Math.Max(area.Top,Math.Min(Top,area.Bottom-height)) : area.Top+12;
@@ -853,14 +859,25 @@ namespace TarkovMinimap
                 if(Enabled) { if(Visible) Flip(); else RestoreMap(); }
                 return;
             }
+            if(m.Msg==0x312 && Enabled)
+            {
+                switch(m.WParam.ToInt32())
+                {
+                    case 3: ShowBoard();return;
+                    case 4: ShowQuests();return;
+                    case 5: map.Follow();return;
+                    case 6: plan.Enabled=!plan.Enabled;SaveSettings();return;
+                    case 7: map.ShowLoot=!map.ShowLoot;SaveSettings();return;
+                }
+            }
             base.WndProc(ref m);
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             if(board!=null && !board.IsDisposed) board.Close();
-            if (hotkey != Keys.None) UnregisterHotKey(Handle, 1);
-            if(mouseShortcut!=null) UnregisterHotKey(Handle,2);
+            shortcuts.Release();
+            updates.Notify=null;
             focusTimer.Dispose();
             tray.Visible=false;
             tray.Dispose();
@@ -879,7 +896,17 @@ namespace TarkovMinimap
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            using (var window = new Navigator()) Application.Run(window);
+            System.Net.ServicePointManager.SecurityProtocol|=System.Net.SecurityProtocolType.Tls12;
+            bool first=true;
+            using(var instance=AppFiles.Installed?new System.Threading.Mutex(false,@"Local\Gavkosmig.Azimut.Installed",out first):null)
+            {
+                if(!first){MessageBox.Show("Азимут уже работает. Откройте его через значок в трее.","Азимут");return;}
+                using(var window=new Navigator())
+                {
+                    Application.Run(window);
+                    window.updates.Finish();
+                }
+            }
         }
     }
 }
