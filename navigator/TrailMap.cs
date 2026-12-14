@@ -13,6 +13,8 @@ namespace TarkovMinimap
         public int Style;
         public RaidPlan Plan;
         public LootIndex.Item SearchItem;
+        public Market Market;
+        private readonly Dictionary<Point,List<LootIndex.Item>> favoriteHits=new Dictionary<Point,List<LootIndex.Item>>();
         private readonly List<PointF> lootHits=new List<PointF>();
         public bool Overview;
         public Action<string> Inspect;
@@ -22,7 +24,7 @@ namespace TarkovMinimap
         public void Mirror(TrailMap source)
         {
             if(Map!=source.Map) {SelectMap(source.Map); Follow(); Zoom=1; Overview=true; Extracts.Picking=false;}
-            Plan=source.Plan;SearchItem=source.SearchItem;
+            Plan=source.Plan;SearchItem=source.SearchItem;Market=source.Market;
             SetFloor(source.Floor);
             LastFix=source.LastFix;
             Partners.Clear(); Partners.AddRange(source.Partners);
@@ -392,7 +394,15 @@ namespace TarkovMinimap
             }
             string text=Extracts.Hit(e.Location);
             if(SearchItem!=null && !Extracts.Picking && lootHits.Exists(p=>Math.Abs(e.X-p.X)<=9 && Math.Abs(e.Y-p.Y)<=9))
-                text=SearchItem.Name+" · возможное место";
+                text=SearchItem.Name+" · "+SearchItem.PriceLine;
+            if(Market!=null && Market.ShowStars && !Extracts.Picking)
+            {
+                var cell=new Point(e.X/16,e.Y/16);
+                List<LootIndex.Item> found;
+                if(favoriteHits.TryGetValue(cell,out found))
+                foreach(var item in found)
+                    if(item!=SearchItem) text=(text==null?"":text+"\n")+"★ "+item.Name+" · "+item.PriceLine;
+            }
             string questText=ShowQuests?Quests.Hit(e.Location):null;
             if(questText!=null) text=text==null ? questText : questText+"\n"+text;
             string lootText=ShowLoot ? loot.Hit(e.Location) : null;
@@ -467,6 +477,7 @@ namespace TarkovMinimap
             }
             if(ShowQuests) Quests.Draw(g,Map,bounds,ClientRectangle,Style==1,Extracts.Picking);
             DrawPlan(g,bounds);
+            DrawFavorites(g,bounds);
             DrawSearch(g,bounds);
             if(targets!=null && !Extracts.Picking && (targetingKey?ShowLoot:ShowQuests))
             {
@@ -491,6 +502,34 @@ namespace TarkovMinimap
                 SizeF size=g.MeasureString(number,Font);
                 g.FillRectangle(Brushes.Black,p.X+6,p.Y-13,size.Width,size.Height);
                 g.DrawString(number,Font,Brushes.WhiteSmoke,p.X+6,p.Y-13);
+            }
+        }
+
+        private void DrawFavorites(Graphics g,RectangleF bounds)
+        {
+            favoriteHits.Clear();
+            if(Market==null || !Market.ShowStars || Extracts.Picking || Market.Pins.Count==0) return;
+            using(var border=new Pen(FieldTheme.Ink,3))
+            using(var gold=new SolidBrush(Design.Amber))
+            foreach(var item in Market.Pins)
+            {
+                List<Fix> spots;
+                if(!item.Spots.TryGetValue(Map.Key,out spots)) continue;
+                foreach(var spot in spots)
+                {
+                    var point=Point.Round(ScreenPoint(Map.Position(spot.X,spot.Z),bounds));
+                    if(!ClientRectangle.Contains(point)) continue;
+                    var cell=new Point(point.X/16,point.Y/16);
+                    List<LootIndex.Item> group;
+                    if(!favoriteHits.TryGetValue(cell,out group))
+                    {
+                        group=new List<LootIndex.Item>();
+                        favoriteHits.Add(cell,group);
+                        var star=Design.Star(point.X,point.Y,7);
+                        g.DrawPolygon(border,star);g.FillPolygon(gold,star);
+                    }
+                    if(!group.Contains(item)) group.Add(item);
+                }
             }
         }
 

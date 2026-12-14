@@ -22,6 +22,6 @@ for (const line of catalog.split(/\r?\n/)) {
     }
 }
 const header = Array.from(codes, ([id,code]) =>
-    ['I', code, names[id+' Name'], names[id+' ShortName'] || ''].join('\t'));
+    ['I', code, names[id+' Name'], names[id+' ShortName'] || '',id].join('\t'));
 fs.writeFileSync(new URL('../maps/loose.tsv', import.meta.url), [...header,...rows,''].join('\n'));
 console.log(header.length+' names, '+rows.length+' positions');

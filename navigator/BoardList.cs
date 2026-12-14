@@ -9,7 +9,7 @@ namespace TarkovMinimap
     internal sealed class BoardRow
     {
         public string Title,Detail,Meta,Badge;
-        public bool Checked;
+        public bool Checked,Star,Selected;
         public Action Open,Toggle;
         public int Top,Height,Heading;
         public Color Accent=Design.Mist;
@@ -66,7 +66,7 @@ namespace TarkovMinimap
                 var row=rows[i];
                 int top=row.Top+AutoScrollPosition.Y;
                 if(top+row.Height<0 || top>Height) continue;
-                Design.Box(g,new Rectangle(0,top,w,row.Height),i==current?Design.Hover:FieldTheme.Surface,7);
+                Design.Box(g,new Rectangle(0,top,w,row.Height),row.Selected?Design.Selection:i==current?Design.Hover:FieldTheme.Surface,7);
                 Color tint=row.Checked?Design.Mist:row.Accent;
                 if(row.Badge=="key") Design.Glyph(g,"key",12,top+12,tint);
                 else if(row.Badge!=null)
@@ -86,7 +86,15 @@ namespace TarkovMinimap
                 y+=row.Heading+5;
                 if(!String.IsNullOrEmpty(row.Detail))
                     TextRenderer.DrawText(g,row.Detail,Design.Body,new Rectangle(45,y,w-84,top+row.Height-y),FieldTheme.Quiet,Wrap);
-                if(row.Toggle!=null)
+                if(row.Star)
+                {
+                    if(row.Checked)
+                    {
+                        using(var fill=new SolidBrush(Design.Amber)) g.FillPolygon(fill,Design.Star(w-22,top+22,10));
+                    }
+                    else Design.Glyph(g,"star",w-31,top+13,FieldTheme.Quiet);
+                }
+                else if(row.Toggle!=null)
                 {
                     using(var border=new Pen(row.Checked?Design.Mist:FieldTheme.Quiet))
                     using(var path=Design.Round(new Rectangle(w-31,top+13,17,17),4)) g.DrawPath(border,path);

@@ -16,7 +16,8 @@ namespace TarkovMinimap
         private readonly List<FloorPlan> floors;
         private readonly Action<MapData> select;
         private readonly ContextMenuStrip menu=new ContextMenuStrip {Renderer=new FieldMenu(),Font=Design.Body};
-        private readonly FieldButton place,spawn,overview,follow,monitor,journal,route,exit;
+        private readonly FieldButton place,spawn,overview,follow,monitor,journal,route,exit,economy;
+        private EconomyWindow ledger;
         private readonly FieldButton[] tabs=new FieldButton[5];
         private readonly Label status=Caption(Design.Mono,Design.Mist),summary=Caption(Design.Head,FieldTheme.Sand),
             sub=Caption(Design.Body,FieldTheme.Quiet),hint=Caption(Design.Body,FieldTheme.Quiet);
@@ -55,6 +56,10 @@ namespace TarkovMinimap
             follow=Button("За мной","focus",delegate {view.Overview=false;view.Zoom=2;view.Follow();});
             monitor=Button("На экран","tactical",Screens);monitor.Dropdown=true;
             journal=Button("Задания","quests",journalAction); journal.BackColor=Design.Amber;
+            economy=Button("Лут и цены","star",OpenEconomy);
+            economy.ForeColor=Design.Mist;
+            index=source.Market.Index;
+            source.Market.Changed+=EconomyChanged;
             route=Button("",null,delegate {plan.Enabled=!plan.Enabled;save();});
             exit=Button("",null,ExitMenu);exit.Dropdown=true;
             string[] names={"Маршрут","Сборы","Легенда","Подбор карты","Поиск лута"};
@@ -105,7 +110,8 @@ namespace TarkovMinimap
             journal.SetBounds(w-132,15,116,36);
             int left=sidebar-32;
             view.SetBounds(16,68,left,Math.Max(190,h-214));
-            status.SetBounds(18,view.Bottom+4,left,30);
+            status.SetBounds(18,view.Bottom+4,left-141,30);
+            economy.SetBounds(view.Right-134,view.Bottom+5,134,30);
             inspect.SetBounds(18,status.Bottom+6,left-4,88);
             int width=w-sidebar-16;
             for(int i=0;i<3;i++) tabs[i].SetBounds(sidebar+i*(width+6)/3,68,(width-12)/3,36);
@@ -302,8 +308,31 @@ namespace TarkovMinimap
             }
             list.SetItems(rows,reset);
         }
+        private void EconomyChanged()
+        {
+            view.Invalidate();
+            if(tab==4) Fill(false);
+        }
+
+        public void OpenEconomy()
+        {
+            if(ledger==null || ledger.IsDisposed)
+            {
+                ledger=new EconomyWindow(source.Market,delegate(LootIndex.Item item) {
+                    OpenTab(4);ChooseItem(item);
+                });
+                ledger.Show(this);
+            }
+            else {ledger.WindowState=FormWindowState.Normal;ledger.Activate();}
+        }
+
         protected override void Dispose(bool disposing)
         {
+            if(disposing)
+            {
+                source.Market.Changed-=EconomyChanged;
+                if(ledger!=null && !ledger.IsDisposed) ledger.Dispose();
+            }
             if(disposing && !source.IsDisposed && source.SearchItem!=null)
             {
                 source.SearchItem=null;

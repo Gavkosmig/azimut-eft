@@ -59,7 +59,7 @@ namespace TarkovMinimap
         private void OpenTab(int n)
         {
             tab=n;
-            if(tab==4 && index==null) index=new LootIndex(locations);
+            if(tab==4) source.Market.Refresh(false);
             Fill(true);
             if(tab==4){query.Focus();query.SelectAll();}
         }
@@ -112,12 +112,13 @@ namespace TarkovMinimap
             {
                 var matches=Matches().ToList();
                 sub.Text=query.Text.Trim()==""?"Введите название или сокращение. Например, видеокарта, GPU или LEDX.":"Найдено предметов · "+matches.Count;
-                hint.Text="Enter выбирает первый результат. В базе отмечены возможные появления вне контейнеров.";
+                hint.Text="Звезда закрепляет предмет на картах. Цены PvP · "+source.Market.Status+".";
                 foreach(var hit in matches)
                 {
                     var item=hit;
                     rows.Add(new BoardRow {Title=hit.Name,Detail=source.Map.Name+" · точек "+hit.Count(source.Map.Key)+
-                        "    /    карт "+hit.Spots.Count,Meta=hit.Short==hit.Name?null:hit.Short,Accent=Lilac,
+                        "    /    карт "+hit.Spots.Count,Meta=hit.PriceLine,Accent=Lilac,
+                        Star=true,Checked=source.Market.Stars.Contains(hit.Id),Toggle=delegate {source.Market.Star(item);},
                         Open=delegate {ChooseItem(item);}});
                 }
                 if(rows.Count==0) rows.Add(new BoardRow {Title="Совпадений нет",Detail="Попробуйте часть названия или другое сокращение."});
@@ -133,6 +134,9 @@ namespace TarkovMinimap
                 sub.Text+="\n"+(floor==null?"Высота Y "+fix.Y.ToString("0.0"):"Предположительно · "+floor.Name);
             }
             hint.Text="Сиреневые круги — возможные места. Лут не гарантирован. Esc очищает поиск.";
+            rows.Add(new BoardRow {Title=selected.Name,Meta=selected.PriceLine,
+                Detail="Сканирование · "+selected.Price.Time,Star=true,Checked=source.Market.Stars.Contains(selected.Id),
+                Toggle=delegate {source.Market.Star(selected);},Open=delegate {OpenEconomy();ledger.ShowItem(selected);},Accent=Lilac});
             foreach(var m in locations.Where(m=>selected.Count(m.Key)>0).OrderByDescending(m=>m==source.Map).ThenByDescending(m=>selected.Count(m.Key)))
             {
                 var destination=m;

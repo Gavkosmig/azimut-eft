@@ -158,6 +158,7 @@ namespace TarkovMinimap
             mouseMenu.DropDown.Renderer=trayMenu.Renderer;
             trayMenu.Items.Add(mouseMenu);
             trayMenu.Items.Add("План рейда · второй монитор",null,delegate {ShowBoard();});
+            trayMenu.Items.Add("Лут и экономика",null,delegate {ShowBoard();board.OpenEconomy();});
             trayMenu.Items.Add("Настройки…",null,delegate {RestoreMap();ShowSettings();});
             trayMenu.Items.Add("Горячие клавиши…",null,delegate {EditShortcuts(this);});
             trayMenu.Items.Add("Обновления…",null,delegate {ShowUpdates(this);});
@@ -182,6 +183,8 @@ namespace TarkovMinimap
             Font = Design.Body;
             menu.Renderer = new FieldMenu();
             notes=new RaidNotes(map,locations,hints);
+            map.Market=new Market(locations,AppFiles.Profile);
+            map.Market.Changed+=delegate {if(!map.IsDisposed) map.Invalidate();};
             map.Plan=plan=new RaidPlan(map,notes);
             notes.OpenBoard+=ShowBoard;
             notes.ResizeRequested+=Arrange;
@@ -415,6 +418,7 @@ namespace TarkovMinimap
         {
             while(layerMenu.Items.Count>0) layerMenu.Items[0].Dispose();
             AddLayer("Лут и ключи",map.ShowLoot,delegate {map.ShowLoot=!map.ShowLoot;});
+            AddLayer("Избранные предметы",map.Market.ShowStars,delegate {map.Market.ShowStars=!map.Market.ShowStars;map.Market.Save();});
             AddLayer("Спавны ЧВК",map.Extracts.ShowStarts,delegate {map.Extracts.ShowStarts=!map.Extracts.ShowStarts;});
             AddLayer("Цели заданий",map.ShowQuests,delegate {map.ShowQuests=!map.ShowQuests;});
             AddLayer("Маршрут",plan.Enabled,delegate {plan.Enabled=!plan.Enabled;});

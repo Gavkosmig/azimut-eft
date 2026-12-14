@@ -47,7 +47,20 @@ namespace TarkovMinimap
     {
         internal sealed class Item
         {
-            public string Name,Short,Terms;
+            public string Id,Name,Short,Terms;
+            public int Width,Height;
+            public Quote Price;
+            public double SlotValue {get{return Price.Value>0?(double)Price.Value/(Width*Height):0;}}
+            public string PriceLine
+            {
+                get
+                {
+                    if(Price.Value<0) return "Не продаётся на барахолке";
+                    if(Price.Value==0) return "Цена неизвестна";
+                    string stale=Price.Scan<DateTime.UtcNow.AddHours(-24)?"  ·  >24 ч":"";
+                    return Market.Rubles(Price.Value)+"  ·  "+Market.Rubles(SlotValue)+" / яч."+stale;
+                }
+            }
             public readonly Dictionary<string,List<Fix>> Spots=new Dictionary<string,List<Fix>>();
             public int Count(string key){List<Fix> p;return Spots.TryGetValue(key,out p)?p.Count:0;}
         }
@@ -61,13 +74,14 @@ namespace TarkovMinimap
                 .ThenByDescending(i=>term.Length>0 && Normalize(i.Name).StartsWith(term))
                 .ThenByDescending(i=>i.Count(current)).ThenBy(i=>i.Name);
         }
-        private static string Normalize(string term)
+        public static string Normalize(string term)
         {
             var result=new StringBuilder();
             foreach(char c in term.ToLowerInvariant().Replace('ё','е')) if(Char.IsLetterOrDigit(c)) result.Append(c);
             return result.ToString();
         }
 
+        public readonly Dictionary<string,Item> Catalog=new Dictionary<string,Item>();
         public LootIndex(List<MapData> maps)
         {
             var catalog=maps.ToDictionary(m=>m.Key);
@@ -81,7 +95,8 @@ namespace TarkovMinimap
                     {
                         string alias=f[3]=="GPU"?"видюха graphicscard":f[3]=="LEDX"?"ледекс ледикс ледх":
                             f[3]=="0.2BTC"?"биток bitcoin":f[3]=="Тетриз"?"тетрис tetriz":"";
-                        items.Add(new Item {Name=f[2],Short=f[3],Terms=Normalize(f[2])+" "+Normalize(f[3])+" "+Normalize(alias)});
+                        var entry=new Item {Id=f[4],Name=f[2],Short=f[3],Terms=Normalize(f[2])+" "+Normalize(f[3])+" "+Normalize(alias)};
+                        items.Add(entry);Catalog.Add(entry.Id,entry);
                         continue;
                     }
                     MapData map;

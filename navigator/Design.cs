@@ -77,6 +77,18 @@ namespace TarkovMinimap
             g.Restore(state);
         }
 
+        public static PointF[] Star(float x,float y,float radius)
+        {
+            var points=new PointF[10];
+            for(int i=0;i<points.Length;i++)
+            {
+                double angle=i*Math.PI/5-Math.PI/2;
+                double r=i%2==0?radius:radius*.47;
+                points[i]=new PointF(x+(float)(r*Math.Cos(angle)),y+(float)(r*Math.Sin(angle)));
+            }
+            return points;
+        }
+
         public static void Glyph(Graphics g,string icon,int x,int y,Color color)
         {
             var state=g.Save();
@@ -87,6 +99,7 @@ namespace TarkovMinimap
                 pen.StartCap=pen.EndCap=LineCap.Round;
                 switch(icon)
                 {
+                    case "star":g.DrawPolygon(pen,Star(9,9,8));break;
                     case "key":
                         g.DrawEllipse(pen,9,1,8,8);
                         g.DrawLine(pen,10,8,2,16);

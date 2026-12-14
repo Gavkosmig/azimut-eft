@@ -1,4 +1,5 @@
 Map artwork by Shebuka and contributors to the-hideout/tarkov-dev-svg-maps.
+Economy catalog, flea snapshots, hideout requirements and handover choices adapted from https://json.tarkov.dev/regular/ (items, items_ru, hideout, hideout_ru, tasks, tasks_ru). The bundled data was assembled on 2026-12-15. Individual scans have their own timestamps. See tools/import-economy.mjs.
 Loose item index adapted from the same Tarkov.dev regular maps and items_ru snapshot as briefing.txt. Search covers recorded loose spawns only. Regenerate with tools/import-loot-index.mjs.
 Raid preparation and legend data adapted from https://json.tarkov.dev/regular/ (tasks, tasks_ru, maps, maps_ru and items_ru, 2026-12-14). Importer in tools/Import-Briefing.ps1. The proximity samples are illustrative, not guaranteed drops or exact room contents.
 Source: https://github.com/the-hideout/tarkov-dev-svg-maps
