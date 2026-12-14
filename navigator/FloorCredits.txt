@@ -1,0 +1,5 @@
+Interior plans by Shebuka and contributors to the-hideout/tarkov-dev-svg-maps.
+Source: https://github.com/the-hideout/tarkov-dev-svg-maps
+Floor identifiers: https://github.com/the-hideout/tarkov-dev/blob/main/src/data/maps.json
+Adaptation: individual SVG floor groups rasterized and cropped with their original map offsets retained.
+CC BY-NC-SA 4.0. See the embedded LICENSE.md for license terms.

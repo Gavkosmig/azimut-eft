@@ -1,0 +1,15 @@
+/Azimut.exe
+/bin/
+/obj/
+/.vs/
+/.idea/
+/.vscode/
+*.pdb
+*.user
+*.suo
+*.log
+.env
+.env.*
+Thumbs.db
+Desktop.ini
+/docs/superpowers/

@@ -1,0 +1,11 @@
+Map artwork by Shebuka and contributors to the-hideout/tarkov-dev-svg-maps.
+Loose item index adapted from the same Tarkov.dev regular maps and items_ru snapshot as briefing.txt. Search covers recorded loose spawns only. Regenerate with tools/import-loot-index.mjs.
+Raid preparation and legend data adapted from https://json.tarkov.dev/regular/ (tasks, tasks_ru, maps, maps_ru and items_ru, 2026-12-14). Importer in tools/Import-Briefing.ps1. The proximity samples are illustrative, not guaranteed drops or exact room contents.
+Source: https://github.com/the-hideout/tarkov-dev-svg-maps
+License: CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
+See LICENSE.md and the source repository for the authors' use restrictions.
+Adaptation: ground-level SVG groups rendered to PNG for offline display.
+The adapted map images are distributed under the same license.
+Coordinates, bounds and base layer definitions: https://github.com/the-hideout/tarkov-dev/blob/main/src/data/maps.json
+Loot markers: selected lock positions, key requirements and cache positions from https://json.tarkov.dev/regular/maps and https://json.tarkov.dev/regular/items_ru (PvP snapshot, 2026-12-08).
+Extracts: https://json.tarkov.dev/regular/maps and maps_ru. PMC spawn groups and matching entry-point rules: https://github.com/sp-tarkov/server-csharp/tree/main/Libraries/SPTarkov.Server.Assets/SPT_Data/database/locations (offline snapshot 2026-12-08).

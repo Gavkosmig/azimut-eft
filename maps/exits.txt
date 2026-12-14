@@ -1,0 +1,1152 @@
+E|customs|-149.11|46.68|scav||ЖД к порту|
+E|customs|-153.36|-217.71|scav||ЖД до Таркова|
+E|customs|-315.79|-231.76|scav||Трейлерный парк|
+E|customs|-316.05|-233.13|pmc|Boiler Tanks|Трейлерный парк|
+E|customs|-336.18|-86.27|scav||Перекресток|
+E|customs|-336.33|-86.39|pmc|Boiler Tanks|Перекресток|
+E|customs|-9.44|-138.74|scav||Блокпост ВС РФ|
+E|customs|106.97|-43.62|shared|Boiler Tanks,Customs|Подвал котельной (Совм.)|совместный выход
+E|customs|140.63|-322.83|pmc|Boiler Tanks,Customs|Проход через ЖД пути (Сигнал)|
+E|customs|15.08|126.29|scav||Блокпост снайперов|
+E|customs|181.08|213.25|pmc|Boiler Tanks,Customs|А-Выход у общаги|требуется оплата или предмет
+E|customs|181.77|214.01|scav||Ворота на старой дороге|
+E|customs|200.98|-153.09|pmc|Boiler Tanks,Customs|ЗБ-1013|требуется активация
+E|customs|205.59|3.31|scav||Заводские времянки|
+E|customs|310.39|-174.12|pmc|Customs|Старая заправка|
+E|customs|310.71|-174.95|scav||Старая заправка|
+E|customs|341.57|-25.85|scav||Склад 4|
+E|customs|489.06|221.39|scav||ЖД к Резерву|
+E|customs|539.39|200.34|scav||Проход между скалами|
+E|customs|62.26|-174.48|scav||Ворота у медблока|
+E|customs|621.5|-126.48|pmc|Customs|ЗБ-1011|
+E|customs|625.57|-127.71|scav||ЗБ-1011|
+E|customs|644.88|126.87|scav||КПП к Резерву|
+E|customs|664.71|-55.33|scav||Административные ворота|
+E|factory|-15.72|40.11|scav||Бункерная дверь с камерой|
+E|factory|-17.53|-61.27|pmc|Factory|Ворота у медицинской палатки|
+E|factory|-63.67|55.88|pmc|Factory|Ворота 0|
+E|factory|17.83|39.89|scav||Офисное окно|
+E|factory|23.76|68.94|pmc|Factory|Ворота во дворе|
+E|factory|58.43|63.3|pmc|Factory|Ворота 3|
+E|factory|58.71|60.87|scav||Ворота 3|
+E|factory|73.89|-29.08|pmc|Factory|Подвалы|
+E|ground-zero|-113.71|65.63|shared||Подвал в Pinewood (Совм.)|
+E|ground-zero|-16.12|335.06|shared|west|Спуск в подвал в Nakatani|
+E|ground-zero|-19.51|114.94|pmc|east,west|А-Выход полицейский кордон|требуется оплата или предмет
+E|ground-zero|151.63|-97.46|shared|east|Пункт МЧС|
+E|ground-zero|218.23|-38.51|pmc|east,west|Проспект Мира (Сигнал)|
+E|ground-zero|220.43|-705.8|scav||Бункер Диких|
+E|ground-zero|25.22|-79.54|shared|east,west|Блокпост Диких (Совм.)|совместный выход
+E|interchange|-219.92|-37.02|pmc|MallNW,MallSE|Дыра в заборе|ограничения экипировки
+E|interchange|-302.89|-367.73|pmc|MallNW,MallSE|А-Выход у ТЭЦ|требуется оплата или предмет
+E|interchange|-321.56|266.74|pmc|MallNW|КПП МЧС|
+E|interchange|-321.56|266.74|scav||КПП МЧС|
+E|interchange|-47.73|44.06|pmc|MallNW,MallSE|Безопасная комната|требуется активация
+E|interchange|-97.48|-73.09|shared|MallNW,MallSE|Лагерь Диких (Совм.)|совместный выход
+E|interchange|474.57|-433.74|scav||Выход на железной дороге|
+E|interchange|474.82|-433.99|pmc|MallSE|Выход на железной дороге|
+E|lighthouse|-152.56|-794.1|scav||Ворота промзоны|
+E|lighthouse|-188.51|-64.49|pmc|North,Tunnel|Тропа через перевал|особые условия
+E|lighthouse|-281.3|420.8|scav||Обвал на шоссе|
+E|lighthouse|-295.8|420.6|pmc|North,Tunnel|Южная дорога|
+E|lighthouse|-364.4|-121.4|pmc|North,Tunnel|Переход на Берег|
+E|lighthouse|-364.4|-121.4|scav||Переход на Берег|
+E|lighthouse|-68.3|318.11|shared|North,Tunnel|Боковой тоннель (Совм.)|совместный выход
+E|lighthouse|114.67|-989.46|pmc|Tunnel|Северный блокпост|
+E|lighthouse|133.07|286.84|scav||Схрон под дебаркадером|
+E|lighthouse|180.66|-485.94|scav||Укрытие в гроте|
+E|lighthouse|6.27|-869.48|shared|North,Tunnel|Бронепоезд|по расписанию
+E|reserve|-121.48|172.25|pmc|Common|Д-2|требуется активация
+E|reserve|-127.9|-142.59|shared|Common|Дикие места (Совм.)|совместный выход
+E|reserve|-261.43|48.52|scav||Дыра в заборе у скал|
+E|reserve|-35.26|-180.12|scav||Трубопровод отопления|
+E|reserve|-9.24|208.43|pmc|Common|Спуск со скалы|особые условия
+E|reserve|120.78|-120.35|scav||Гермодверь к депо|
+E|reserve|140.83|-146.25|shared|Common|Бронепоезд|по расписанию
+E|reserve|40.18|76.45|shared|Common|Канализационный люк|ограничения экипировки
+E|reserve|61.92|-190.54|shared|Common|Гермозатвор бункера|требуется активация
+E|reserve|61.97|134.31|scav||Забор у КПП|
+E|shoreline|-1025.05|297.65|pmc|Village|ЖД-мост|
+E|shoreline|-214.3|-361.8|pmc|Riverside,Village|Тропа альпиниста|особые условия
+E|shoreline|-256.87|-149.78|scav||Подвал в адм. корпусе|
+E|shoreline|-296.95|-100.89|scav||Вход в спортзал восточного крыла|
+E|shoreline|-335.89|564.14|pmc|Riverside,Village|Лодка на причале|
+E|shoreline|-458.15|567.29|scav||Маяк|
+E|shoreline|-543.13|-378.59|pmc|Riverside,Village|А-Выход дорога на север|требуется оплата или предмет
+E|shoreline|-729.4|-255.1|shared|Riverside,Village|Путь контрабандиста (Совм.)|совместный выход
+E|shoreline|-859.05|0.49|pmc|Village|Дорога На Таможню|
+E|shoreline|-859.05|0.49|scav||Дорога на Таможню|
+E|shoreline|366.62|332.51|scav||Разрушенная дорога|
+E|shoreline|376.36|319.25|pmc|Riverside|Тоннель|
+E|shoreline|448.9|-254.6|pmc|Riverside,Village|Переход на Маяк|
+E|shoreline|461.36|120.6|scav||Тупик Светлый|
+E|shoreline|477.78|-66.83|scav||Забор у разруш. дома|
+E|streets-of-tarkov|-114.28|64.88|shared|E1_2,E2_3,E3_4,E4_5,E5_6,E6_1|Подвал в Pinewood (Совм.)|совместный выход
+E|streets-of-tarkov|-124.13|423.93|scav||Вентиляционная шахта|
+E|streets-of-tarkov|-150.51|500.13|pmc|E1_2,E2_3,E3_4,E4_5,E5_6,E6_1|Двор-колодец|
+E|streets-of-tarkov|-163.82|-5.66|scav||Выход ТЦ на Климова|
+E|streets-of-tarkov|-2.19|461.23|pmc|E1_2,E2_3,E3_4,E4_5,E5_6,E6_1|А-выход Такси на Приморском|требуется оплата или предмет
+E|streets-of-tarkov|-245.41|344.82|pmc|E2_3,E3_4|Разрушенный дом|
+E|streets-of-tarkov|-249.01|243.8|scav||Вход в катакомбы|
+E|streets-of-tarkov|-249.01|243.8|scav||Вход в подвал|
+E|streets-of-tarkov|-263.41|43.19|pmc|E1_2,E2_3,E3_4,E4_5,E5_6,E6_1|Улица Климова (Сигнал)|
+E|streets-of-tarkov|-267.04|219.48|pmc|E1_2,E2_3|Река в коллекторе|
+E|streets-of-tarkov|-44.74|-72.15|pmc|E1_2,E6_1|Лифт в стилобате|
+E|streets-of-tarkov|104.84|-161.17|scav||Паркинг ЖК Кардинал|
+E|streets-of-tarkov|213.12|-104.96|pmc|E5_6,E6_1|КПП у выставочного центра|
+E|streets-of-tarkov|216.12|272.7|pmc|E4_5,E5_6|Упавший кран|
+E|streets-of-tarkov|259.57|48.72|scav||Вход у арки на Камчатской|
+E|streets-of-tarkov|276.11|345.39|scav||Канализация|
+E|streets-of-tarkov|312.74|405.96|pmc|E3_4,E4_5|Место крушения|
+E|woods|-142.25|422.4|scav||Блокпост ВС РФ|
+E|woods|-142.5|447.58|pmc|House|Ворота ВС РФ|
+E|woods|-210.33|-213.5|scav||Горный тайник|
+E|woods|-389.16|11.04|pmc|House|ЗБ-016|
+E|woods|-485.33|-504.06|pmc|House,Old Station|А-Выход на мосту|требуется оплата или предмет
+E|woods|-509.36|-35.33|scav||Восточные скалы|
+E|woods|-517.93|149.19|scav||Старое депо|
+E|woods|-535.24|287.05|scav||Южный пост ООН|
+E|woods|-536.12|286.77|pmc|House|Южный пост ООН|
+E|woods|-557.32|-67.05|pmc|House|Северный пост ООН|
+E|woods|176.64|215.86|scav||Лодка|
+E|woods|195.55|259.21|scav||Убежище мертвеца|
+E|woods|220.43|-705.8|scav||Бункер Диких|
+E|woods|347.16|360.07|scav||Окраины|
+E|woods|349.04|358.58|pmc|Old Station|Окраины|
+E|woods|413.69|242.17|scav||Изба Диких|
+E|woods|447.24|57.46|pmc|Old Station|ЗБ-014|
+E|woods|573.99|-85.26|pmc|House,Old Station|Проход у ЛЭП (Сигнал)|
+E|woods|93.17|-843.98|shared|House,Old Station|Мост дружбы (Совм.)|совместный выход
+S|customs|-1.93199158|126.95401|Customs
+S|customs|-130.65|38.9100037|Customs
+S|customs|-131.27|42.6900024|Customs
+S|customs|-132.87|43.9799957|Customs
+S|customs|-132.9|39.8999939|Customs
+S|customs|-134.19|38.11|Customs
+S|customs|-14.371994|126.363983|Customs
+S|customs|-14.7019958|121.603973|Customs
+S|customs|-147.872|-135.636|Customs
+S|customs|-148.302|-143.646|Customs
+S|customs|-151.782|-129.81601|Customs
+S|customs|-151.962|-137.946|Customs
+S|customs|-154.35199|-128.096008|Customs
+S|customs|-189.071991|-235.216|Customs
+S|customs|-19.7720032|113.283966|Customs
+S|customs|-190.972|-236.686|Customs
+S|customs|-194.301987|-232.946|Customs
+S|customs|-195.952|-234.646|Customs
+S|customs|-197.232|-233.506|Customs
+S|customs|-206.282|2.2440033|Customs
+S|customs|-209.142|0.694000244|Customs
+S|customs|-21.2619934|115.303986|Customs
+S|customs|-214.582|-0.3959961|Customs
+S|customs|-216.552|-2.10600281|Customs
+S|customs|-217.362|-136.956009|Customs
+S|customs|-217.642|-144.936|Customs
+S|customs|-218.681992|-148.428009|Customs
+S|customs|-220.212|-141.936|Customs
+S|customs|-221.702|-3.35600281|Customs
+S|customs|-223.232|-147.516|Customs
+S|customs|-303.39|-89.49|Customs
+S|customs|-306.09|-89.42|Customs
+S|customs|-309.94|-96.98|Customs
+S|customs|-309.95|-94.51|Customs
+S|customs|-313.92|-88.66|Customs
+S|customs|-320.572021|-227.806|Customs
+S|customs|-320.612|-223.796|Customs
+S|customs|-321.022|-220.866013|Customs
+S|customs|-323.862|-225.596008|Customs
+S|customs|-323.872|-222.056|Customs
+S|customs|100.598007|-110.826004|Customs
+S|customs|13.0980072|-125.625992|Customs
+S|customs|15.9580078|-126.866005|Customs
+S|customs|18.778|-127.086|Customs
+S|customs|20.428009|-124.846|Customs
+S|customs|288.068|-201.166|Boiler Tanks
+S|customs|288.998|-196.146|Boiler Tanks
+S|customs|291.65802|-197.106|Boiler Tanks
+S|customs|294.288025|-195.736008|Boiler Tanks
+S|customs|296.557983|-200.606|Boiler Tanks
+S|customs|314.128|-90.7260056|Boiler Tanks
+S|customs|314.867981|-93.1160049|Boiler Tanks
+S|customs|315.768|-79.116|Boiler Tanks
+S|customs|315.797|-82.132|Boiler Tanks
+S|customs|317.338|-78.756|Boiler Tanks
+S|customs|348.438|152.824|Boiler Tanks
+S|customs|355.818|152.064|Boiler Tanks
+S|customs|359.958|154.314|Boiler Tanks
+S|customs|363.248|155.594|Boiler Tanks
+S|customs|365.458|149.264|Boiler Tanks
+S|customs|368.438|-90.076004|Boiler Tanks
+S|customs|375.088|-88.7960052|Boiler Tanks
+S|customs|377.708|-93.356|Boiler Tanks
+S|customs|378.977966|-116.846|Boiler Tanks
+S|customs|385.709961|-116.17|Boiler Tanks
+S|customs|388.419983|-114.33|Boiler Tanks
+S|customs|388.888|-97.196|Boiler Tanks
+S|customs|391.589966|-117.73|Boiler Tanks
+S|customs|394.919983|-120.68|Boiler Tanks
+S|customs|394.927979|-84.026|Boiler Tanks
+S|customs|478.86|-79.23001|Boiler Tanks
+S|customs|478|-83.14|Boiler Tanks
+S|customs|480.24|-84.47|Boiler Tanks
+S|customs|480.55|-81.46|Boiler Tanks
+S|customs|481.06|-79.22|Boiler Tanks
+S|customs|502.349976|-64.42999|Boiler Tanks
+S|customs|502.7|-62.1199951|Boiler Tanks
+S|customs|503.2|-59.83|Boiler Tanks
+S|customs|503.409973|-57.5599976|Boiler Tanks
+S|customs|503.829956|-55.25|Boiler Tanks
+S|customs|518.3|187.459991|Boiler Tanks
+S|customs|519.84|204.15|Boiler Tanks
+S|customs|522.43|179.68|Boiler Tanks
+S|customs|525.62|199|Boiler Tanks
+S|customs|531.88|195.790009|Boiler Tanks
+S|customs|539.688|48.0039978|Boiler Tanks
+S|customs|544.698|48.0639954|Boiler Tanks
+S|customs|545.018|50.95401|Boiler Tanks
+S|customs|546.888|45.5639954|Boiler Tanks
+S|customs|548.068|47.554|Boiler Tanks
+S|customs|568.08|-111.66|Boiler Tanks
+S|customs|569.03|-117.38|Boiler Tanks
+S|customs|569.75|-52.54001|Boiler Tanks
+S|customs|569.89|-50.4499969|Boiler Tanks
+S|customs|570.06|-54.9799957|Boiler Tanks
+S|customs|570.45|-111.76|Boiler Tanks
+S|customs|571.17|-51.70999|Boiler Tanks
+S|customs|571.41|-53.4799957|Boiler Tanks
+S|customs|571.59|145.269989|Boiler Tanks
+S|customs|574|-114.85|Boiler Tanks
+S|customs|576.38|-115.35|Boiler Tanks
+S|customs|582.31|147.5|Boiler Tanks
+S|customs|584.06|146.22|Boiler Tanks
+S|customs|585.74|145.81|Boiler Tanks
+S|customs|587.85|141.949982|Boiler Tanks
+S|customs|614.44|-102.62|Boiler Tanks
+S|customs|615.61|-96.83|Boiler Tanks
+S|customs|617.51|-103.12|Boiler Tanks
+S|customs|617.72|-96.86|Boiler Tanks
+S|customs|620.14|-96.98|Boiler Tanks
+S|customs|641.47|43.53|Boiler Tanks
+S|customs|642.1|45.54001|Boiler Tanks
+S|customs|645.31|46.22|Boiler Tanks
+S|customs|647.48|48.3699951|Boiler Tanks
+S|customs|648.75|50.1600037|Boiler Tanks
+S|customs|8.678009|-127.796005|Customs
+S|customs|90.12901|-102.023|Customs
+S|customs|91.29799|-104.936005|Customs
+S|customs|96.618|-106.206|Customs
+S|customs|98.088|-107.216|Customs
+S|factory|-0.09300041|-12.227|Factory
+S|factory|-0.128999949|48.722|Factory
+S|factory|-0.171000481|-14.33|Factory
+S|factory|-0.737|50.57|Factory
+S|factory|-1.06100035|-7.05|Factory
+S|factory|-16.7849979|-37.434|Factory
+S|factory|-16.91|-39.428|Factory
+S|factory|-16.984|-41.3249969|Factory
+S|factory|-17.6909981|-43.159996|Factory
+S|factory|-19.1069984|-43.166|Factory
+S|factory|-2.81400013|18.476|Factory
+S|factory|-22.174|23.772|Factory
+S|factory|-22.174|25.5719986|Factory
+S|factory|-22.174|29.192|Factory
+S|factory|-22.174|30.386|Factory
+S|factory|-22.174|31.529|Factory
+S|factory|-3.28900051|-17.514|Factory
+S|factory|-4.302|14.318|Factory
+S|factory|-42.4368|7.44339943|Factory
+S|factory|-42.617|48.353|Factory
+S|factory|-42.916|39.102|Factory
+S|factory|-43.8128|6.7404|Factory
+S|factory|-44.013|50.136|Factory
+S|factory|-44.191|48.4250031|Factory
+S|factory|-44.2819977|46.326004|Factory
+S|factory|-45.3968|5.5814|Factory
+S|factory|-46.2658|7.04739952|Factory
+S|factory|-46.6908|8.3904|Factory
+S|factory|-5.58|14.757|Factory
+S|factory|-5.918|-14.1830006|Factory
+S|factory|-6.47099972|15.79|Factory
+S|factory|-6.689|17.303|Factory
+S|factory|10.2300014|58.7600021|Factory
+S|factory|11.22|-42.1099968|Factory
+S|factory|12.5600014|52.73|Factory
+S|factory|12.595|-42.522|Factory
+S|factory|12.6300011|60.15|Factory
+S|factory|13.76|54.64|Factory
+S|factory|14.018|58.119|Factory
+S|factory|14.636|39.737|Factory
+S|factory|14.855999|37.77|Factory
+S|factory|14.969|35.1550026|Factory
+S|factory|15.502|36.609|Factory
+S|factory|15.7|38.976|Factory
+S|factory|18.6309986|-13.999999|Factory
+S|factory|18.637|-15.6589994|Factory
+S|factory|2.363|49.415|Factory
+S|factory|20.198|-16.3809986|Factory
+S|factory|20.348999|-13.374|Factory
+S|factory|21.4049988|-14.6159992|Factory
+S|factory|27.775|20.567|Factory
+S|factory|28.743|17.499|Factory
+S|factory|3.709|48.036|Factory
+S|factory|3.99100018|50.653|Factory
+S|factory|30.26|21.699|Factory
+S|factory|31.624|18.284|Factory
+S|factory|31.781|19.447|Factory
+S|factory|32.2320023|-31.639|Factory
+S|factory|32.272|-34.013|Factory
+S|factory|32.668|-35.46|Factory
+S|factory|34.375|-33.252|Factory
+S|factory|35.354|-34.507|Factory
+S|factory|38.839|-7.702|Factory
+S|factory|39.642|-9.06|Factory
+S|factory|41.089|-9.549|Factory
+S|factory|41.166|-7.624|Factory
+S|factory|42.433|-8.306|Factory
+S|factory|55.517|6.433|Factory
+S|factory|56.864|52.568|Factory
+S|factory|57.079|7.11500025|Factory
+S|factory|57.944|49.646|Factory
+S|factory|58.1779976|51.283|Factory
+S|factory|58.204|6.1590004|Factory
+S|factory|58.4149971|52.6900024|Factory
+S|factory|59.516|6.828|Factory
+S|factory|60.093|52.592|Factory
+S|factory|61.5259972|6.418|Factory
+S|factory|69.198204|-73.4416046|Factory
+S|factory|69.98521|-71.3536|Factory
+S|factory|7.90300035|-44.6099968|Factory
+S|factory|70.75821|-72.8016052|Factory
+S|factory|71.73021|-71.4116|Factory
+S|factory|72.0582047|-73.8616|Factory
+S|factory|8.5|-43.579998|Factory
+S|factory|9.994|-42.204|Factory
+S|ground-zero|-0.66|-60.43|west
+S|ground-zero|-11.19|-2.8199935|west
+S|ground-zero|-11|-5.77|west
+S|ground-zero|-2.8|-59.58|west
+S|ground-zero|-4.45|-58.9|west
+S|ground-zero|-6.32000065|-2.03999472|west
+S|ground-zero|-8.020001|-4.959993|west
+S|ground-zero|-8.37|-0.3899932|west
+S|ground-zero|1.43|-60.42|west
+S|ground-zero|101.579|314.783|east
+S|ground-zero|101.809|317.117|east
+S|ground-zero|102.15|311.83|east
+S|ground-zero|103.8|316.122|east
+S|ground-zero|109.208|174.245|east
+S|ground-zero|110.661|171.344|east
+S|ground-zero|110.82|176.03|east
+S|ground-zero|111.243|174.479|east
+S|ground-zero|111.535995|271.632|east
+S|ground-zero|111.826|269.082|east
+S|ground-zero|112.67|175.8|east
+S|ground-zero|113.345993|273.162|east
+S|ground-zero|113.965996|269.982|east
+S|ground-zero|115.777|274.272|east
+S|ground-zero|117.106|150.689|east
+S|ground-zero|117.413|154.495|east
+S|ground-zero|117.49|148.6|east
+S|ground-zero|117.61|146.43|east
+S|ground-zero|117.819|152.665|east
+S|ground-zero|119.189|-2.685|west
+S|ground-zero|119.705|-4.314|west
+S|ground-zero|121.494|-2.778|west
+S|ground-zero|121.832|-1.133|west
+S|ground-zero|122.356|-4.153|west
+S|ground-zero|127.158|187.909|east
+S|ground-zero|127.225|192.607|east
+S|ground-zero|127.266|186.033|east
+S|ground-zero|127.454|196.106|east
+S|ground-zero|127.474|194.108|east
+S|ground-zero|130.538|271.616|east
+S|ground-zero|131.006|268.826|east
+S|ground-zero|132.107|270.349|east
+S|ground-zero|133.66|268.62|east
+S|ground-zero|134.04|271.91|east
+S|ground-zero|135.18|66.07|west
+S|ground-zero|135.85|68.92|west
+S|ground-zero|136.6|-66.89|west
+S|ground-zero|137.174|67.36|west
+S|ground-zero|137.37|-70.18|west
+S|ground-zero|137.609|63.101|west
+S|ground-zero|139.255|65.609|west
+S|ground-zero|142.85|-67.64|west
+S|ground-zero|143.1|248.83|east
+S|ground-zero|143.33|-69.41|west
+S|ground-zero|143.83|-71.39|west
+S|ground-zero|144.95|253.29|east
+S|ground-zero|147.55|250.06|east
+S|ground-zero|147.74|253.63|east
+S|ground-zero|151.47|243.36|east
+S|ground-zero|176.79|-6.32|west
+S|ground-zero|177.581|-4.079|west
+S|ground-zero|179.893|-6.997|west
+S|ground-zero|180.58|123.16|east
+S|ground-zero|180.8|117.5|east
+S|ground-zero|180.81|119.29|east
+S|ground-zero|180.85|121.4|east
+S|ground-zero|180.9|114.89|east
+S|ground-zero|183.821|-6.948|west
+S|ground-zero|184.961|-8.589|west
+S|ground-zero|36.95|146.98|east
+S|ground-zero|38.43|149.07|east
+S|ground-zero|38.7|147.19|east
+S|ground-zero|39.85|150.63|east
+S|ground-zero|4.36|-59.74|west
+S|ground-zero|40.19|148.61|east
+S|ground-zero|42.021|-104.487|west
+S|ground-zero|44.427|-104.867|west
+S|ground-zero|44.67|-102.55|west
+S|ground-zero|46.38|-101.48|west
+S|ground-zero|47.123|-103.068|west
+S|ground-zero|60.9|105.16|east
+S|ground-zero|64.41|164.414|east
+S|ground-zero|64.88|105.85|east
+S|ground-zero|64.94|103.31|east
+S|ground-zero|65.03|161.741|east
+S|ground-zero|66.95|107.25|east
+S|ground-zero|67.59|104.54|east
+S|ground-zero|67.72|164.591|east
+S|ground-zero|67.764|163.128|east
+S|ground-zero|67.816|166.22|east
+S|ground-zero|72.331|-51.719|west
+S|ground-zero|72.81|5.44599962|west
+S|ground-zero|73.06999|2.27599764|west
+S|ground-zero|73.09|-56.52|west
+S|ground-zero|73.57|-48.848|west
+S|ground-zero|73.815|-54.394|west
+S|ground-zero|74.228|8.865999|west
+S|ground-zero|74.271|-51.551|west
+S|ground-zero|74.49|10.55|west
+S|ground-zero|75.1199951|6.036|west
+S|ground-zero|99.644|314.177|east
+S|interchange|-134.849976|199.640015|MallSE
+S|interchange|-135.559937|201.48999|MallSE
+S|interchange|-14.6182861|-402.505|MallNW
+S|interchange|-143.950012|200.47998|MallSE
+S|interchange|-145.799988|199.63|MallSE
+S|interchange|-147.52002|199.310059|MallSE
+S|interchange|-15.04834|-399.905029|MallNW
+S|interchange|-16.03833|-403.194946|MallNW
+S|interchange|-16.4483643|-399.804932|MallNW
+S|interchange|-166.582886|-391.773743|MallNW
+S|interchange|-167.012939|-389.1739|MallNW
+S|interchange|-168.00293|-392.463867|MallNW
+S|interchange|-168.412842|-389.0738|MallNW
+S|interchange|-169.452881|-391.343872|MallNW
+S|interchange|-17.4884033|-402.074951|MallNW
+S|interchange|-182.660034|135.73999|MallSE
+S|interchange|-182.890015|133.530029|MallSE
+S|interchange|-185.12|131.13|MallSE
+S|interchange|-185.81|134.5|MallSE
+S|interchange|-186.43|132.540039|MallSE
+S|interchange|-195.530029|274.719971|MallSE
+S|interchange|-196.63|273.410034|MallSE
+S|interchange|-198.049988|276.13|MallSE
+S|interchange|-198.599976|273.88|MallSE
+S|interchange|-199.859985|275.160034|MallSE
+S|interchange|-201.039978|-75.44995|MallSE
+S|interchange|-203.099976|-76.3399658|MallSE
+S|interchange|-203.93|-77.8299561|MallSE
+S|interchange|-205.960022|-77.73999|MallSE
+S|interchange|-207.839966|-77.9000244|MallSE
+S|interchange|-215.140015|7.43994141|MallSE
+S|interchange|-215.150024|5.76001|MallSE
+S|interchange|-216.31|4.09997559|MallSE
+S|interchange|-217.960022|3.39001465|MallSE
+S|interchange|-218.200012|5.43005371|MallSE
+S|interchange|-249.830017|58.0699463|MallSE
+S|interchange|-250.640015|59.5699463|MallSE
+S|interchange|-250.98999|56.4100342|MallSE
+S|interchange|-252.640015|55.69995|MallSE
+S|interchange|-252.88|57.73999|MallSE
+S|interchange|-318.5019|145.785645|MallSE
+S|interchange|-318.9419|147.435669|MallSE
+S|interchange|-320.802|143.0426|MallSE
+S|interchange|-321.54187|146.165649|MallSE
+S|interchange|-323.919067|143.8363|MallSE
+S|interchange|-335.7013|259.357666|MallSE
+S|interchange|-335.873657|256.930664|MallSE
+S|interchange|-337.585083|265.785278|MallSE
+S|interchange|-337.663879|261.535522|MallSE
+S|interchange|-338.044434|263.9226|MallSE
+S|interchange|-74.3900146|288.51|MallSE
+S|interchange|-75.48999|287.199951|MallSE
+S|interchange|-76.9100342|289.920044|MallSE
+S|interchange|-77.45996|287.670044|MallSE
+S|interchange|-78.71997|288.949951|MallSE
+S|interchange|0.6300049|254.359985|MallSE
+S|interchange|1.89001465|253.079956|MallSE
+S|interchange|108.050049|-355.359863|MallNW
+S|interchange|109.089966|-353.089966|MallNW
+S|interchange|109.5|-356.49|MallNW
+S|interchange|110.48999|-353.1999|MallNW
+S|interchange|110.920044|-355.7901|MallNW
+S|interchange|148.449951|-411.14|MallNW
+S|interchange|149.489868|-408.87|MallNW
+S|interchange|149.890015|-412.2599|MallNW
+S|interchange|150.890015|-408.969971|MallNW
+S|interchange|151.319946|-411.57|MallNW
+S|interchange|162.405518|381.5232|MallSE
+S|interchange|163.81958|383.415649|MallSE
+S|interchange|167.431519|385.536743|MallSE
+S|interchange|170.368286|384.482666|MallSE
+S|interchange|174.319336|384.197632|MallSE
+S|interchange|2.43994141|255.329956|MallSE
+S|interchange|231.180054|-287.300049|MallNW
+S|interchange|231.63|-289.76|MallNW
+S|interchange|232.390015|-286.579956|MallNW
+S|interchange|233.459961|-289.839966|MallNW
+S|interchange|234.22998|-288.459961|MallNW
+S|interchange|273.885864|342.196167|MallNW
+S|interchange|274.660034|339.227783|MallNW
+S|interchange|276.372681|336.606934|MallNW
+S|interchange|277.25|-9.709961|MallNW
+S|interchange|277.290161|-8.310059|MallNW
+S|interchange|278.444336|333.002441|MallNW
+S|interchange|279.569946|-10.6500244|MallNW
+S|interchange|279.86|-7.77001953|MallNW
+S|interchange|280.123657|340.578735|MallNW
+S|interchange|280.62|-9.160034|MallNW
+S|interchange|283.2218|83.1942139|MallNW
+S|interchange|284.0028|85.38306|MallNW
+S|interchange|284.004517|87.36438|MallNW
+S|interchange|284.190552|89.203|MallNW
+S|interchange|284.252563|90.93677|MallNW
+S|interchange|295.88|-422.719971|MallNW
+S|interchange|296.920044|-420.450134|MallNW
+S|interchange|297.329956|-423.8399|MallNW
+S|interchange|298.319946|-420.55|MallNW
+S|interchange|298.75|-423.1501|MallNW
+S|interchange|3.85998535|252.609985|MallSE
+S|interchange|314.44397|-134.933716|MallNW
+S|interchange|314.7743|-138.622559|MallNW
+S|interchange|314.9325|-137.220581|MallNW
+S|interchange|315.663452|-133.942383|MallNW
+S|interchange|315.939575|-140.75647|MallNW
+S|interchange|362.76416|-185.49231|MallNW
+S|interchange|364.1361|-189.043091|MallNW
+S|interchange|364.347168|-187.650757|MallNW
+S|interchange|366.9574|-187.410767|MallNW
+S|interchange|367.557251|-188.870728|MallNW
+S|interchange|382.622681|-294.718567|MallNW
+S|interchange|383.39856|-292.0918|MallNW
+S|interchange|384.958618|-294.961853|MallNW
+S|interchange|386.018433|-292.26178|MallNW
+S|interchange|386.378662|-293.801758|MallNW
+S|interchange|4.959961|253.920044|MallSE
+S|interchange|58.3699951|265.699951|MallSE
+S|interchange|58.75|267.87|MallSE
+S|interchange|59.1099854|269.97998|MallSE
+S|interchange|60.78003|270.070068|MallSE
+S|interchange|61.6300049|268.570068|MallSE
+S|interchange|93.02002|-414.4099|MallNW
+S|interchange|94.06995|-412.130127|MallNW
+S|interchange|94.46997|-415.530029|MallNW
+S|interchange|95.46997|-412.24|MallNW
+S|interchange|95.8900146|-414.839844|MallNW
+S|lighthouse|-10.3174133|-130.169312|North
+S|lighthouse|-11.9374084|-126.729309|North
+S|lighthouse|-12.26741|-133.069336|North
+S|lighthouse|-134.9774|482.1007|Tunnel
+S|lighthouse|-135.7774|480.5807|Tunnel
+S|lighthouse|-135.877411|483.9607|Tunnel
+S|lighthouse|-137.627411|482.910645|Tunnel
+S|lighthouse|-137.6374|480.8806|Tunnel
+S|lighthouse|-14.8574066|-134.839355|North
+S|lighthouse|-15.1174011|-137.2793|North
+S|lighthouse|-150.487411|262.8806|Tunnel
+S|lighthouse|-159.287415|260.930664|Tunnel
+S|lighthouse|-161.4974|257.310669|Tunnel
+S|lighthouse|-162.8074|254.180664|Tunnel
+S|lighthouse|-164.797409|260.620728|Tunnel
+S|lighthouse|-167.4974|-66.609314|Tunnel
+S|lighthouse|-168.237411|-65.0293|Tunnel
+S|lighthouse|-168.8574|-67.9093|Tunnel
+S|lighthouse|-169.927414|-65.95935|Tunnel
+S|lighthouse|-171.187408|-66.78931|Tunnel
+S|lighthouse|-217.447433|-181.449341|North
+S|lighthouse|-220.127411|-188.419312|North
+S|lighthouse|-221.127411|-186.749329|North
+S|lighthouse|-221.157425|-183.899353|North
+S|lighthouse|-222.5874|-193.249329|North
+S|lighthouse|-382.737427|-512.699341|North
+S|lighthouse|-384.5074|-513.6393|North
+S|lighthouse|-385.1474|-509.9793|North
+S|lighthouse|-386.5914|-511.923279|North
+S|lighthouse|-386.7574|-515.9593|North
+S|lighthouse|-441.8674|-372.989319|North
+S|lighthouse|-442.8274|-375.699341|North
+S|lighthouse|-443.404419|-371.109375|North
+S|lighthouse|-444.4114|-374.474365|North
+S|lighthouse|-444.616425|-372.493347|North
+S|lighthouse|-59.7774048|332.250732|Tunnel
+S|lighthouse|-60.9864044|328.409668|Tunnel
+S|lighthouse|-61.99241|325.273682|Tunnel
+S|lighthouse|-62.47941|330.1067|Tunnel
+S|lighthouse|-63.247406|327.3567|Tunnel
+S|lighthouse|102.215881|425.473877|Tunnel
+S|lighthouse|103.953522|426.513062|Tunnel
+S|lighthouse|104.329529|424.062744|Tunnel
+S|lighthouse|105.9234|427.2954|Tunnel
+S|lighthouse|106.705719|424.522827|Tunnel
+S|lighthouse|111.742584|-161.499329|Tunnel
+S|lighthouse|111.742584|103.180664|Tunnel
+S|lighthouse|113.09259|106.870667|Tunnel
+S|lighthouse|113.112579|104.740662|Tunnel
+S|lighthouse|113.832581|101.8407|Tunnel
+S|lighthouse|114.390594|-166.727356|Tunnel
+S|lighthouse|115.702606|-160.319336|Tunnel
+S|lighthouse|115.9126|103.9707|Tunnel
+S|lighthouse|116.310608|-167.806335|Tunnel
+S|lighthouse|116.612579|-163.829346|Tunnel
+S|lighthouse|74.7225952|233.730652|Tunnel
+S|lighthouse|75.3526|226.640686|Tunnel
+S|lighthouse|76.0825958|228.730652|Tunnel
+S|lighthouse|76.9725952|219.860657|Tunnel
+S|lighthouse|77.002594|224.620667|Tunnel
+S|reserve|-108.281006|73.56604|Common
+S|reserve|-112.146973|75.19202|Common
+S|reserve|-114.937988|76.39899|Common
+S|reserve|-115.359009|-26.6069946|Common
+S|reserve|-115.723022|-19.9519958|Common
+S|reserve|-115.929993|-22.95398|Common
+S|reserve|-118.280029|77.5|Common
+S|reserve|-119.008972|-24.3669739|Common
+S|reserve|-120.780029|78.1400146|Common
+S|reserve|-121.913025|-21.6659851|Common
+S|reserve|-135.099976|-129.98999|Common
+S|reserve|-135.539978|-129.98999|Common
+S|reserve|-136.01001|-129.98999|Common
+S|reserve|-137.969971|-129.98999|Common
+S|reserve|-160.515991|65.64099|Common
+S|reserve|-162.341|62.19403|Common
+S|reserve|-163.706|61.1260376|Common
+S|reserve|-167.830017|59.125|Common
+S|reserve|-168.593018|55.697998|Common
+S|reserve|-26.8499756|182.830017|Common
+S|reserve|-27.8599854|184.18|Common
+S|reserve|-27.9400024|181.580017|Common
+S|reserve|-28.26001|182.93|Common
+S|reserve|-32.8599854|-154.47|Common
+S|reserve|-33.71997|-156.91|Common
+S|reserve|-34.8699951|-169.22|Common
+S|reserve|-36.3699951|-166.97998|Common
+S|reserve|-37.52002|-172.26001|Common
+S|reserve|-47.25|14.269989|Common
+S|reserve|-47.25|18.7000122|Common
+S|reserve|-48.3200073|15.0599976|Common
+S|reserve|-49.289978|18.1000061|Common
+S|reserve|-50.73999|15.7000122|Common
+S|reserve|-71.48999|193.75|Common
+S|reserve|-74.26001|192|Common
+S|reserve|-75.96997|194.040039|Common
+S|reserve|-78.65997|191.140015|Common
+S|reserve|-79|193.82|Common
+S|reserve|141.38|41.1300049|Common
+S|reserve|142.890015|40.539978|Common
+S|reserve|147.06|34.6499939|Common
+S|reserve|148.69|38.0700073|Common
+S|reserve|148.81|36.23001|Common
+S|reserve|156.494324|-234.905991|Common
+S|reserve|160.198|-168.052|Common
+S|reserve|160.22998|-234.905991|Common
+S|reserve|164.5|-234.905991|Common
+S|reserve|164.81|-161.37|Common
+S|reserve|168.448|-234.905991|Common
+S|reserve|170.349976|-234.905991|Common
+S|reserve|171.62|-167.66|Common
+S|reserve|173.799988|-169.16|Common
+S|reserve|173.98999|-166.78|Common
+S|reserve|186.799988|-105|Common
+S|reserve|188.81|-106.419983|Common
+S|reserve|189.450012|-96.26001|Common
+S|reserve|189.640015|-101.459991|Common
+S|reserve|192.44|-97.51999|Common
+S|reserve|22.6699829|5.17001343|Common
+S|reserve|23.22998|6.619995|Common
+S|reserve|23.6300049|8.209991|Common
+S|reserve|25.6699829|4.880005|Common
+S|reserve|25.8599854|7.19000244|Common
+S|reserve|55.9299927|65.1099854|Common
+S|reserve|56.6699829|66.6500244|Common
+S|reserve|57.9000244|64.82001|Common
+S|reserve|60.71997|63.77002|Common
+S|reserve|61.52002|-177.18|Common
+S|reserve|62.28003|-174.450012|Common
+S|reserve|62.8400269|63.1099854|Common
+S|reserve|63.0700073|-171.97|Common
+S|reserve|63.6900024|-168.200012|Common
+S|reserve|67.8499756|-168.15|Common
+S|reserve|85.05798|-37.8710022|Common
+S|reserve|86.15997|-36.5599976|Common
+S|reserve|86.823|-33.8469849|Common
+S|reserve|87.76599|-30.5809937|Common
+S|reserve|89.41498|-24.7189941|Common
+S|shoreline|-595.16|159.190018|Riverside
+S|shoreline|-596.4799|157.780045|Riverside
+S|shoreline|-597.399963|155.610031|Riverside
+S|shoreline|-598.2299|154.060013|Riverside
+S|shoreline|-598.55|152.14003|Riverside
+S|shoreline|-665.9699|326.3|Riverside
+S|shoreline|-666.1799|324.74|Riverside
+S|shoreline|-667.629944|326.170044|Riverside
+S|shoreline|-667.779968|324.839966|Riverside
+S|shoreline|-667.9299|323.56|Riverside
+S|shoreline|-681.379944|120.08|Riverside
+S|shoreline|-683.039856|120.710007|Riverside
+S|shoreline|-683.379944|119.13002|Riverside
+S|shoreline|-683.5899|122.38002|Riverside
+S|shoreline|-684.5699|123.930008|Riverside
+S|shoreline|-689.09|497.410034|Riverside
+S|shoreline|-690.6999|497.469971|Riverside
+S|shoreline|-692.32|497.57|Riverside
+S|shoreline|-693.9699|497.599976|Riverside
+S|shoreline|-695.57|497.68|Riverside
+S|shoreline|-776.879944|2.35002136|Riverside
+S|shoreline|-778.56|2.97001648|Riverside
+S|shoreline|-780.16|3.82002258|Riverside
+S|shoreline|-781.769958|4.45002747|Riverside
+S|shoreline|-783.529968|4.92002869|Riverside
+S|shoreline|-806.57|457.170044|Riverside
+S|shoreline|-808.54|457.39|Riverside
+S|shoreline|-810.4599|458.040039|Riverside
+S|shoreline|-812.959961|458.43|Riverside
+S|shoreline|-814.779968|2.33000183|Riverside
+S|shoreline|-815.559937|3.92002869|Riverside
+S|shoreline|-815.569946|458.469971|Riverside
+S|shoreline|-816.4799|2.33000183|Riverside
+S|shoreline|-817.199951|3.97001648|Riverside
+S|shoreline|-818.1099|2.36000061|Riverside
+S|shoreline|-836.779968|275.040039|Riverside
+S|shoreline|-837.1699|276.69|Riverside
+S|shoreline|-837.7199|278.280029|Riverside
+S|shoreline|-837.809937|279.81|Riverside
+S|shoreline|-837.819946|281.51|Riverside
+S|shoreline|-846.319946|371.19|Riverside
+S|shoreline|-846.319946|372.789978|Riverside
+S|shoreline|-847.959961|372.850037|Riverside
+S|shoreline|-849.509949|372.45|Riverside
+S|shoreline|-851.179932|372.7|Riverside
+S|shoreline|-872.259949|7.96000671|Riverside
+S|shoreline|-872.579956|5.260025|Riverside
+S|shoreline|-873.889954|8.420029|Riverside
+S|shoreline|-876.2899|6.17002869|Riverside
+S|shoreline|-876.529968|1.32002258|Riverside
+S|shoreline|-916.209961|252.64003|Riverside
+S|shoreline|-917.4199|254.24|Riverside
+S|shoreline|-918.179932|255.88002|Riverside
+S|shoreline|-918.779968|257.420044|Riverside
+S|shoreline|-919.329956|258.969971|Riverside
+S|shoreline|-932.111938|162.864029|Riverside
+S|shoreline|-932.7399|160.74|Riverside
+S|shoreline|-934.2699|162.39003|Riverside
+S|shoreline|-934.569946|164.200027|Riverside
+S|shoreline|-936.449951|163.39003|Riverside
+S|shoreline|233.840134|130.820023|Village
+S|shoreline|235.570114|129.720016|Village
+S|shoreline|235.570114|131.48|Village
+S|shoreline|235.649948|133.270035|Village
+S|shoreline|235.780075|125.530014|Village
+S|shoreline|267.3902|187.12001|Village
+S|shoreline|269.370178|188.090012|Village
+S|shoreline|280.770081|175.250015|Village
+S|shoreline|282.600159|174.13002|Village
+S|shoreline|282.750061|172.330032|Village
+S|shoreline|315.740051|-142.139984|Village
+S|shoreline|315.860168|-140.279984|Village
+S|shoreline|315.970032|-138.359985|Village
+S|shoreline|316.06012|-144.089981|Village
+S|shoreline|318.4002|-144.009979|Village
+S|shoreline|335.399963|-273.149963|Village
+S|shoreline|336.5401|-269.62|Village
+S|shoreline|338.3902|-272.38|Village
+S|shoreline|340.8001|-271.269958|Village
+S|shoreline|341.460022|120.560013|Village
+S|shoreline|341.460022|122.720016|Village
+S|shoreline|341.990051|-267.94|Village
+S|shoreline|342.230042|116.64003|Village
+S|shoreline|342.230042|118.64003|Village
+S|shoreline|342.320129|114.560013|Village
+S|shoreline|345.330139|333.19|Village
+S|shoreline|346.95|335.49|Village
+S|shoreline|347.340149|331.36|Village
+S|shoreline|350.5401|332.75|Village
+S|shoreline|351.770081|334.900024|Village
+S|shoreline|387.879944|263.87|Village
+S|shoreline|388.31012|261.210022|Village
+S|shoreline|388.8001|249.969986|Village
+S|shoreline|388.870178|252.770035|Village
+S|shoreline|391.45|254.159988|Village
+S|shoreline|404.830139|90.04002|Village
+S|shoreline|404.909973|83.58003|Village
+S|shoreline|404.980042|85.5200043|Village
+S|shoreline|407.19|90.13002|Village
+S|shoreline|408.480042|163.520035|Village
+S|shoreline|408.960022|168.61|Village
+S|shoreline|409.830139|90.91002|Village
+S|shoreline|412.359924|154.73|Village
+S|shoreline|415.18|154.680008|Village
+S|shoreline|420.5501|153.660019|Village
+S|shoreline|431.3902|66.68001|Village
+S|shoreline|433.669983|62.7100067|Village
+S|shoreline|433.7801|65.31001|Village
+S|shoreline|433.95|67.82002|Village
+S|shoreline|434.240051|70.2500153|Village
+S|shoreline|441.909973|106.030014|Village
+S|shoreline|442.0301|101.810013|Village
+S|shoreline|442.0301|103.970016|Village
+S|shoreline|442.659973|-72.3899841|Village
+S|shoreline|443.570129|-75.58998|Village
+S|shoreline|444.1402|-67.969986|Village
+S|shoreline|445.590149|-71.33998|Village
+S|shoreline|446.350159|-74.739975|Village
+S|shoreline|447.020081|103.070023|Village
+S|shoreline|447.0501|104.86|Village
+S|shoreline|447.090149|143.48|Village
+S|shoreline|447.750061|145.64003|Village
+S|shoreline|448.06012|138.100021|Village
+S|shoreline|448.879944|188.720016|Village
+S|shoreline|450.5401|143.450027|Village
+S|shoreline|450.850159|139.42|Village
+S|shoreline|451.240051|188.780014|Village
+S|shoreline|452.730042|190.86|Village
+S|shoreline|453.490051|188.680008|Village
+S|shoreline|454.710022|191.99|Village
+S|streets-of-tarkov|-10.37|-135.41|E3_4
+S|streets-of-tarkov|-10.48|-137.96|E3_4
+S|streets-of-tarkov|-106.422|-29.223|E4_5
+S|streets-of-tarkov|-106.95|-30.759|E4_5
+S|streets-of-tarkov|-108.95|-28.307|E4_5
+S|streets-of-tarkov|-111.445|-30.917|E4_5
+S|streets-of-tarkov|-111.692|-28.424|E4_5
+S|streets-of-tarkov|-13.868|-132.861|E3_4
+S|streets-of-tarkov|-134.489|399.622|E6_1
+S|streets-of-tarkov|-134.814|399.605|E6_1
+S|streets-of-tarkov|-135.79|401.49|E6_1
+S|streets-of-tarkov|-136.26|402.74|E6_1
+S|streets-of-tarkov|-136.856|399.57|E6_1
+S|streets-of-tarkov|-14.886|-139.338|E3_4
+S|streets-of-tarkov|-149.896|-27.344|E4_5
+S|streets-of-tarkov|-150.592|-23.594|E4_5
+S|streets-of-tarkov|-150.644|-63.383|E4_5
+S|streets-of-tarkov|-151.106|-66.902|E4_5
+S|streets-of-tarkov|-152.333|-66.574|E4_5
+S|streets-of-tarkov|-152.382|-62.95|E4_5
+S|streets-of-tarkov|-152.769|-26.856|E4_5
+S|streets-of-tarkov|-153.903|-64.471|E4_5
+S|streets-of-tarkov|-155.781|-26.933|E4_5
+S|streets-of-tarkov|-157.981|-26.729|E4_5
+S|streets-of-tarkov|-16.305|-133.662|E3_4
+S|streets-of-tarkov|-161.686|180.655|E5_6
+S|streets-of-tarkov|-162.386|182.139|E5_6
+S|streets-of-tarkov|-162.757|177.965|E5_6
+S|streets-of-tarkov|-163.933|183.069|E5_6
+S|streets-of-tarkov|-165.629|183.074|E5_6
+S|streets-of-tarkov|-173.311|467.431|E6_1
+S|streets-of-tarkov|-174.294|107.643|E5_6
+S|streets-of-tarkov|-175.044|466.141|E6_1
+S|streets-of-tarkov|-175.222|468.656|E6_1
+S|streets-of-tarkov|-176.05|108.38|E5_6
+S|streets-of-tarkov|-176.32|106.89|E5_6
+S|streets-of-tarkov|-176.548|468.992|E6_1
+S|streets-of-tarkov|-176.596|466.984|E6_1
+S|streets-of-tarkov|-176.75|105.23|E5_6
+S|streets-of-tarkov|-178.03|107.92|E5_6
+S|streets-of-tarkov|-178.507|415.023|E6_1
+S|streets-of-tarkov|-179.339|416.352|E6_1
+S|streets-of-tarkov|-180.504|419.05|E6_1
+S|streets-of-tarkov|-181.525|415.068|E6_1
+S|streets-of-tarkov|-182.94|413.56|E6_1
+S|streets-of-tarkov|-188.923|340.446|E6_1
+S|streets-of-tarkov|-190.088|338.111|E6_1
+S|streets-of-tarkov|-191.392|344.702|E6_1
+S|streets-of-tarkov|-192.295|345.684|E6_1
+S|streets-of-tarkov|-192.658|386.326|E6_1
+S|streets-of-tarkov|-193.63|346.516|E6_1
+S|streets-of-tarkov|-193.902|389.207|E6_1
+S|streets-of-tarkov|-195.373|384.652|E6_1
+S|streets-of-tarkov|-195.641|387.005|E6_1
+S|streets-of-tarkov|-195.947|389.306|E6_1
+S|streets-of-tarkov|-203.631|180.776|E5_6
+S|streets-of-tarkov|-203.697|182.271|E5_6
+S|streets-of-tarkov|-204.056|179.404|E5_6
+S|streets-of-tarkov|-205.115|182.111|E5_6
+S|streets-of-tarkov|-206.343|180.998|E5_6
+S|streets-of-tarkov|-225.555|282.178|E5_6
+S|streets-of-tarkov|-226.153|280.783|E5_6
+S|streets-of-tarkov|-226.569|279.065|E5_6
+S|streets-of-tarkov|-227.27|282.533|E5_6
+S|streets-of-tarkov|-227.329|277.332|E5_6
+S|streets-of-tarkov|-230.641|342.45|E6_1
+S|streets-of-tarkov|-231.978|344.996|E6_1
+S|streets-of-tarkov|-231.985|342.49|E6_1
+S|streets-of-tarkov|-234.277|342.105|E6_1
+S|streets-of-tarkov|-235.154|345.06|E6_1
+S|streets-of-tarkov|-242.312|242.94|E5_6
+S|streets-of-tarkov|-242.591|242.089|E5_6
+S|streets-of-tarkov|-243.08|243.479|E5_6
+S|streets-of-tarkov|-243.129|240.565|E5_6
+S|streets-of-tarkov|-244.442|237.972|E5_6
+S|streets-of-tarkov|-42.919|-117.171|E4_5
+S|streets-of-tarkov|-42.942|-115.674|E4_5
+S|streets-of-tarkov|-43.209|-114.198|E4_5
+S|streets-of-tarkov|-44.833|-114.215|E4_5
+S|streets-of-tarkov|-46.121|-114.006|E4_5
+S|streets-of-tarkov|-47.652|-65.516|E4_5
+S|streets-of-tarkov|-48.546|-67.733|E4_5
+S|streets-of-tarkov|-50.789|-65.073|E4_5
+S|streets-of-tarkov|-50.879|-67.271|E4_5
+S|streets-of-tarkov|-52.407|-66.38|E4_5
+S|streets-of-tarkov|-58.206|-146.784|E4_5
+S|streets-of-tarkov|-58.333|-145.348|E4_5
+S|streets-of-tarkov|-59.728|-149.696|E4_5
+S|streets-of-tarkov|-59.838|-147.273|E4_5
+S|streets-of-tarkov|-59.862|-148.574|E4_5
+S|streets-of-tarkov|-61.464|457.351|E1_2
+S|streets-of-tarkov|-61.886|461.654|E1_2
+S|streets-of-tarkov|-65.706|461.359|E1_2
+S|streets-of-tarkov|-65.728|457.559|E1_2
+S|streets-of-tarkov|-65.996|459.747|E1_2
+S|streets-of-tarkov|-76.262|336.625|E1_2
+S|streets-of-tarkov|-77.602|336.713|E1_2
+S|streets-of-tarkov|-78.998|336.759|E1_2
+S|streets-of-tarkov|-81.293|336.31|E1_2
+S|streets-of-tarkov|-81.37|338.106|E1_2
+S|streets-of-tarkov|100.71|-162.53|E3_4
+S|streets-of-tarkov|102.07|-158.58|E3_4
+S|streets-of-tarkov|104.25|-162.48|E3_4
+S|streets-of-tarkov|106.65|-162.6|E3_4
+S|streets-of-tarkov|154.142|428.129|E1_2
+S|streets-of-tarkov|155.154|430.339|E1_2
+S|streets-of-tarkov|155.767|428.614|E1_2
+S|streets-of-tarkov|157|430.76|E1_2
+S|streets-of-tarkov|158.33|428.53|E1_2
+S|streets-of-tarkov|166.96|-132.76|E3_4
+S|streets-of-tarkov|167.909988|-128.53|E3_4
+S|streets-of-tarkov|168.3|-130.72|E3_4
+S|streets-of-tarkov|170.078|-132.837|E3_4
+S|streets-of-tarkov|170.335|-129.286|E3_4
+S|streets-of-tarkov|175.713|236.73|E2_3
+S|streets-of-tarkov|175.964|234.797|E2_3
+S|streets-of-tarkov|177.294|234.762|E2_3
+S|streets-of-tarkov|177.514|236.545|E2_3
+S|streets-of-tarkov|179.062|233.031|E2_3
+S|streets-of-tarkov|184.824|186.987|E3_4
+S|streets-of-tarkov|185.35|451.26|E2_3
+S|streets-of-tarkov|185.446|456.849|E2_3
+S|streets-of-tarkov|185.557|188.963|E3_4
+S|streets-of-tarkov|185.6|459.37|E2_3
+S|streets-of-tarkov|186.308|186.469|E3_4
+S|streets-of-tarkov|186.511|188.445|E3_4
+S|streets-of-tarkov|186.79|454.4|E2_3
+S|streets-of-tarkov|186.85|460.53|E2_3
+S|streets-of-tarkov|187.061|189.557|E3_4
+S|streets-of-tarkov|205.631|296.404|E2_3
+S|streets-of-tarkov|206.924|295.835|E2_3
+S|streets-of-tarkov|208.555|296.639|E2_3
+S|streets-of-tarkov|209.839|297.28|E2_3
+S|streets-of-tarkov|209.973|341.66|E2_3
+S|streets-of-tarkov|211.022|346.075|E2_3
+S|streets-of-tarkov|211.085|297.4|E2_3
+S|streets-of-tarkov|211.142|341.592|E2_3
+S|streets-of-tarkov|211.905|343.2|E2_3
+S|streets-of-tarkov|211.97|345.289|E2_3
+S|streets-of-tarkov|214.21|172.474|E3_4
+S|streets-of-tarkov|216.25|174.019|E3_4
+S|streets-of-tarkov|221.598|175.266|E3_4
+S|streets-of-tarkov|226.23|410.5|E1_2
+S|streets-of-tarkov|227.6|410.72|E1_2
+S|streets-of-tarkov|227.794|174.694|E3_4
+S|streets-of-tarkov|228.885|176.279|E3_4
+S|streets-of-tarkov|229.38|410.74|E1_2
+S|streets-of-tarkov|231.32|410.43|E1_2
+S|streets-of-tarkov|231.865|-106.136|E3_4
+S|streets-of-tarkov|232.64|409.53|E1_2
+S|streets-of-tarkov|232.682|-103.148|E3_4
+S|streets-of-tarkov|233.368|-107.123|E3_4
+S|streets-of-tarkov|234.399|-105.547|E3_4
+S|streets-of-tarkov|234.745|-103.385|E3_4
+S|streets-of-tarkov|244.576|-41.784|E3_4
+S|streets-of-tarkov|244.69|-35.49|E3_4
+S|streets-of-tarkov|244.71|-36.95|E3_4
+S|streets-of-tarkov|244.86|-40.06|E3_4
+S|streets-of-tarkov|245.03|-38.56|E3_4
+S|streets-of-tarkov|257.34|50.955|E3_4
+S|streets-of-tarkov|258.622|48.843|E3_4
+S|streets-of-tarkov|259.911|52.289|E3_4
+S|streets-of-tarkov|260.742|48.666|E3_4
+S|streets-of-tarkov|261.511|49.977|E3_4
+S|streets-of-tarkov|268.66|88.95|E3_4
+S|streets-of-tarkov|270.52|88.67|E3_4
+S|streets-of-tarkov|271.36|376.28|E2_3
+S|streets-of-tarkov|272.018|375.369|E2_3
+S|streets-of-tarkov|272.043|516.173|E2_3
+S|streets-of-tarkov|272.319|87.688|E3_4
+S|streets-of-tarkov|272|374.65|E2_3
+S|streets-of-tarkov|273.202|516.697|E2_3
+S|streets-of-tarkov|273.3|377.25|E2_3
+S|streets-of-tarkov|274.053|518.326|E2_3
+S|streets-of-tarkov|274.105|376.208|E2_3
+S|streets-of-tarkov|274.738|517.334|E2_3
+S|streets-of-tarkov|275.417|516.126|E2_3
+S|streets-of-tarkov|275.666|88.001|E3_4
+S|streets-of-tarkov|277.164|87.967|E3_4
+S|streets-of-tarkov|43.754|416.533|E1_2
+S|streets-of-tarkov|44.472|414.922|E1_2
+S|streets-of-tarkov|45.106|413.596|E1_2
+S|streets-of-tarkov|45.792|417.082|E1_2
+S|streets-of-tarkov|46.174|415.754|E1_2
+S|streets-of-tarkov|50.602|-134.514|E3_4
+S|streets-of-tarkov|52.732|-135.649|E3_4
+S|streets-of-tarkov|53.182|-138.587|E3_4
+S|streets-of-tarkov|53.22|-130.649|E3_4
+S|streets-of-tarkov|53.22|-132.52|E3_4
+S|streets-of-tarkov|91.666|450.023|E1_2
+S|streets-of-tarkov|93.93|451.26|E1_2
+S|streets-of-tarkov|95.66|448.81|E1_2
+S|streets-of-tarkov|98.71|450.63|E1_2
+S|streets-of-tarkov|99.03|-158.78|E3_4
+S|streets-of-tarkov|99.35|446.78|E1_2
+S|woods|-252.109985|-205.009979|Old Station
+S|woods|-252.25|-207.4|Old Station
+S|woods|-253.669983|-638.929932|Old Station
+S|woods|-254.053009|-204.690979|Old Station
+S|woods|-254.19|-207.9|Old Station
+S|woods|-256.11|-203.92099|Old Station
+S|woods|-256.58|-637.5499|Old Station
+S|woods|-260.32|-631.89|Old Station
+S|woods|-260.74|-639.7899|Old Station
+S|woods|-265.82|-632.22|Old Station
+S|woods|-272.01|329.42|Old Station
+S|woods|-273.26|333.25|Old Station
+S|woods|-275.98|334.3|Old Station
+S|woods|-277.37|329.74|Old Station
+S|woods|-280.28|332.87|Old Station
+S|woods|-329.148|-141.793|Old Station
+S|woods|-330.93|-142.31|Old Station
+S|woods|-331.468018|-138.725983|Old Station
+S|woods|-334.02|-136.199982|Old Station
+S|woods|-334.61|-140.883|Old Station
+S|woods|-354.73|239.63|Old Station
+S|woods|-357.55|237.46|Old Station
+S|woods|-359.34|236.44|Old Station
+S|woods|-359.75|239.67|Old Station
+S|woods|-361.25|237.99|Old Station
+S|woods|-408.96|-513.01|Old Station
+S|woods|-413.22|-522.429932|Old Station
+S|woods|-418.82|-515.23|Old Station
+S|woods|-420.16|-509.619965|Old Station
+S|woods|-420.16|-519.410034|Old Station
+S|woods|-490.46|-46.98999|Old Station
+S|woods|-491.46|-45.23001|Old Station
+S|woods|-492.41|-50.23001|Old Station
+S|woods|-492.6|-48.01999|Old Station
+S|woods|-494.04|-47.8299866|Old Station
+S|woods|-507.33|-145.300018|Old Station
+S|woods|-509.56|-147.490021|Old Station
+S|woods|-512.942|-149.892|Old Station
+S|woods|-515.51|-153.09|Old Station
+S|woods|-516.65|146.29|Old Station
+S|woods|-517.55|153.66983|Old Station
+S|woods|-518.69|145.43|Old Station
+S|woods|-519.41|154.59|Old Station
+S|woods|-519.45|-156.300018|Old Station
+S|woods|-521.16|154.3|Old Station
+S|woods|-522.07|97.21001|Old Station
+S|woods|-522.71|216.57|Old Station
+S|woods|-522.77|218.57|Old Station
+S|woods|-523.6|93.04001|Old Station
+S|woods|-524.17|220.33|Old Station
+S|woods|-525.07|216|Old Station
+S|woods|-525.09|218.24|Old Station
+S|woods|-525.27|88.43001|Old Station
+S|woods|-526.74|86.8600159|Old Station
+S|woods|-529.6|85.98001|Old Station
+S|woods|-537.1|294.64|Old Station
+S|woods|-537.79|295.99|Old Station
+S|woods|-538.64|297.58|Old Station
+S|woods|-539.87|294.67|Old Station
+S|woods|-54.1099854|-579.439941|Old Station
+S|woods|-540.68|297.02|Old Station
+S|woods|-59.6399841|-577.11|Old Station
+S|woods|-60.97|-579.6|Old Station
+S|woods|-611.92|-331.79|Old Station
+S|woods|-615.8|-333.949982|Old Station
+S|woods|-615|-328.990021|Old Station
+S|woods|-616.79|-324.47|Old Station
+S|woods|-621|-328.73|Old Station
+S|woods|-63.1000061|-587.319946|Old Station
+S|woods|-63.6699829|-581.03|Old Station
+S|woods|-90.1000061|377.36|Old Station
+S|woods|-91.26001|379.36|Old Station
+S|woods|-92.29001|380.44|Old Station
+S|woods|-92.95001|385.31|Old Station
+S|woods|-93.54001|382.53|Old Station
+S|woods|226.43|197.5|House
+S|woods|226.487976|198.979|House
+S|woods|228.390015|199.36|House
+S|woods|229.969971|200.65|House
+S|woods|230.143|-320.142|House
+S|woods|231.075989|-317.413|House
+S|woods|231.43|-314.429962|House
+S|woods|231.640015|201.72|House
+S|woods|234.299988|-317.97|House
+S|woods|234.960022|-314.58|House
+S|woods|278.75|315.84|House
+S|woods|279.77002|314.4|House
+S|woods|279.900024|317.73|House
+S|woods|280.469971|312.44|House
+S|woods|280.780029|319.279022|House
+S|woods|365.55|-700.829956|Old Station
+S|woods|365.905029|-698.06604|Old Station
+S|woods|366.900024|-598.199951|House
+S|woods|367.12|-703|Old Station
+S|woods|367.37|-594.9099|House
+S|woods|367.74|-73.79001|House
+S|woods|368.599976|-588.059937|House
+S|woods|368.650024|-81.73999|House
+S|woods|368.87|-67.45999|House
+S|woods|369.829956|-597.53|House
+S|woods|370.670044|-595.6699|House
+S|woods|370.773|-700.119|Old Station
+S|woods|370.959961|-73.28|House
+S|woods|372.94|-695.569946|Old Station
+S|woods|373.61|-76.16|House
+S|woods|388.36|-410.250031|House
+S|woods|388.49|-407.26004|House
+S|woods|389.72998|-403.929962|House
+S|woods|391.52002|-406.429962|House
+S|woods|391.61|-400.750031|House
+S|woods|410.780029|13.3900146|House
+S|woods|414.25|12.9500122|House
+S|woods|418.01|11.9400024|House
+S|woods|418.410034|14.2999878|House
+S|woods|418.45|9.01001|House
+S|woods|441.848938|366.63916|House
+S|woods|443.007935|364.0982|House
+S|woods|443.87|362.51|House
+S|woods|444.5885|363.106354|House
+S|woods|444.959961|362.19|House
+S|woods|464.24|176.19|House
+S|woods|464.75|174.27|House
+S|woods|465.27002|177.84|House
+S|woods|465.959961|176.27|House
+S|woods|466.76|174.25|House
+S|woods|487.358643|328.52|House
+S|woods|487.358643|330.75|House
+S|woods|487.358643|331.25|House
+S|woods|487.358643|332.61|House
+S|woods|487.412|334.496|House
+S|woods|515.2101|264.44|House
+S|woods|515.24|261.53|House
+S|woods|516.7999|264.43|House
+S|woods|517.98|260.66|House
+S|woods|518.410034|264.3|House
+S|woods|59.18402|-659.509033|Old Station
+S|woods|59.8300171|-654.540039|Old Station
+S|woods|61.22003|-657.75|Old Station
+S|woods|63.3200073|-661.4|Old Station
+S|woods|64.6600342|-656.64|Old Station
