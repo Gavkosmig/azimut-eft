@@ -12,7 +12,9 @@ namespace TarkovMinimap
     {
         internal sealed class Stop
         {
-            public string Title,Detail,Mark;
+            public string Title,Detail,Mark,Equipment;
+            public readonly List<Supply> Required=new List<Supply>();
+            public bool Packed;
             public List<PointF> Choices;
             public PointF At;
             public bool Exit,Room;
@@ -23,6 +25,20 @@ namespace TarkovMinimap
             public string Name,Kind,Id;
             public int Qty;
             public readonly List<string> Sources=new List<string>();
+            public string Action
+            {
+                get
+                {
+                    switch(Kind)
+                    {
+                        case "gear": return "Надеть для устранений";
+                        case "plant": return "Заложить";
+                        case "marker": return "Установить маркер";
+                        case "key": return "Ключ";
+                        default: return "Взять с собой";
+                    }
+                }
+            }
         }
         internal static readonly List<string[]> Doors=new List<string[]>();
         private static readonly List<string[]> requirements=new List<string[]>();
@@ -54,7 +70,7 @@ namespace TarkovMinimap
         public readonly List<Stop> Stops=new List<Stop>();
         public readonly List<Stop> Pending=new List<Stop>();
         public readonly List<Supply> Supplies=new List<Supply>();
-        public readonly List<string> Unplaced=new List<string>();
+        public readonly List<Stop> Unplaced=new List<Stop>();
         public readonly List<ExtractLayer.Entry> Exits=new List<ExtractLayer.Entry>();
         public string ChosenExit;
         public string Warning;
@@ -93,13 +109,15 @@ namespace TarkovMinimap
             return Math.Sqrt(x*x+y*y);
         }
         private static string Code(string text){return Convert.ToBase64String(Encoding.UTF8.GetBytes(text));}
-        private void AddSupply(string kind,string name,int qty,string source)
+        private Supply AddSupply(string kind,string name,int qty,string source)
         {
             var entry=Supplies.Find(s=>s.Name==name && s.Kind==kind);
             if(entry==null){entry=new Supply {Name=name,Kind=kind};Supplies.Add(entry);}
             entry.Qty=kind=="gear" || kind=="key"?1:entry.Qty+qty;
             if(!entry.Sources.Contains(source)) entry.Sources.Add(source);
-            entry.Id=kind=="key"?"k:"+location+":"+name:"p:"+location+":"+Code(name+"|"+entry.Qty+"|"+String.Join("/",entry.Sources));
+            entry.Id=kind=="key"?"k:"+location+":"+name:"p:"+location+":"+Code(
+                (kind=="gear"?"gear|":"")+name+"|"+entry.Qty+"|"+String.Join("/",entry.Sources));
+            return entry;
         }
 
         public void Build()
@@ -113,6 +131,8 @@ namespace TarkovMinimap
             var exitGoals=new List<Stop>();
             var active=map.Quests.Active;
             var local=new HashSet<string>();
+            var stopsByObjective=new Dictionary<string,Stop>();
+            var anywhere=new HashSet<string>(requirements.Where(r=>r[3]=="*" && active.Contains(r[1])).Select(r=>r[1]+":"+r[2]));
             foreach(var q in map.Quests.Catalog)
             {
                 if(!active.Contains(q.Id)) continue;
@@ -123,10 +143,11 @@ namespace TarkovMinimap
                     if(notes.Checked(id)) continue;
                     List<PointF> points;
                     o.Points.TryGetValue(location,out points);
-                    if(points==null && Array.IndexOf(o.Maps,location)<0) continue;
+                    if(points==null && Array.IndexOf(o.Maps,location)<0 && !anywhere.Contains(id)) continue;
                     if(o.Kind!="exit") local.Add(q.Id);
-                    if(points==null || points.Count==0){Unplaced.Add(q.Name+" · "+o.Text);continue;}
                     var stop=new Stop {Title=q.Name,Detail=o.Text,Choices=points,Mark=id};
+                    stopsByObjective.Add(id,stop);
+                    if(points==null || points.Count==0){Unplaced.Add(stop);continue;}
                     if(o.Kind=="exit") exitGoals.Add(stop); else pool.Add(stop);
                 }
             }
@@ -143,8 +164,18 @@ namespace TarkovMinimap
                 }
                 if(!active.Contains(row[1])) continue;
                 if(row[2]=="-1" ? !local.Contains(row[1]) : notes.Checked(row[1]+":"+row[2])) continue;
-                AddSupply(row[4],row[6],Int32.Parse(row[5]),quest.Name);
+                var supply=AddSupply(row[4],row[6],Int32.Parse(row[5]),quest.Name);
+                Stop stop;
+                if(stopsByObjective.TryGetValue(row[1]+":"+row[2],out stop))
+                {
+                    stop.Required.Add(supply);
+                    string label=supply.Action+"  ·  "+(row[5]=="1"?"":row[5]+"× ")+supply.Name;
+                    stop.Equipment=stop.Equipment==null?label:stop.Equipment+"\n"+label;
+                }
             }
+            // The final checklist ID includes the combined quantity across objectives.
+            foreach(var stop in stopsByObjective.Values)
+                stop.Packed=stop.Required.Count>0 && stop.Required.All(item=>notes.Checked(item.Id));
             foreach(var key in map.RoomKeys)
             {
                 var names=new List<string>();
@@ -166,7 +197,11 @@ namespace TarkovMinimap
                 AddSupply("key",key.Name,1,"Комната в маршруте");
                 pool.Add(new Stop {Title=key.Room=="Запертое помещение"?"Лут":key.Room,Detail=key.Name,Mark=key.Name,Room=true,Choices=key.Doors});
             }
-            Supplies.Sort((a,b)=>String.Compare(a.Kind=="key"?"0":a.Kind,b.Kind=="key"?"0":b.Kind,StringComparison.Ordinal));
+            string[] order={"gear","plant","marker","key","item"};
+            Supplies.Sort((a,b)=>{
+                int diff=Array.IndexOf(order,a.Kind)-Array.IndexOf(order,b.Kind);
+                return diff==0?String.Compare(a.Name,b.Name,StringComparison.CurrentCulture):diff;
+            });
             Exits.AddRange(map.Extracts.Available(map.Map));
             if(!Exits.Any(e=>e.Name==ChosenExit)) ChosenExit=null;
             if(!Origin.HasValue)

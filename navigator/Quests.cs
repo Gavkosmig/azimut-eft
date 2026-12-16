@@ -27,6 +27,7 @@ namespace TarkovMinimap
     {
         public readonly List<Quest> Catalog = new List<Quest>();
         public readonly HashSet<string> Active = new HashSet<string>();
+        public readonly HashSet<string> Completed = new HashSet<string>();
         private readonly List<KeyValuePair<PointF,string>> visible = new List<KeyValuePair<PointF,string>>();
 
         public QuestLayer()
@@ -250,7 +251,10 @@ namespace TarkovMinimap
         private readonly FieldButton all=new FieldButton(),tracked=new FieldButton(),track=new FieldButton(),locate=new FieldButton();
         private readonly FieldButton resetFilters=new FieldButton();
         private readonly Label mapStatus=new Label();
-        private bool onlyTracked,rebuilding,picking;
+        private readonly FieldButton completed=new FieldButton(),finish=new FieldButton();
+        private enum PageFilter { Open, Tracked, Completed }
+        private PageFilter filter;
+        private bool rebuilding,picking;
         public event Action Locating;
         public event Action<bool> TrackingChanged;
 
@@ -296,11 +300,13 @@ namespace TarkovMinimap
             Rows(catalog,46,41,44,42,0);
             body.Controls.Add(catalog,0,0);
             catalog.Controls.Add(Label("Журнал заданий",heading,Paper),0,0);
-            var tabs=Grid(2);
-            tabs.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,40)); tabs.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,60));
+            var tabs=Grid(3);
+            foreach(int width in new[]{32,28,40}) tabs.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,width));
             catalog.Controls.Add(tabs,0,1);
-            SetupButton(all,"Все",delegate {onlyTracked=false; RefreshList();}); tabs.Controls.Add(all,0,0);
-            SetupButton(tracked,"Отслеживаю",delegate {onlyTracked=true; RefreshList();}); tabs.Controls.Add(tracked,1,0);
+            SetupButton(all,"Каталог",delegate {filter=PageFilter.Open; RefreshList();}); tabs.Controls.Add(all,0,0);
+            SetupButton(tracked,"В плане",delegate {filter=PageFilter.Tracked; RefreshList();}); tabs.Controls.Add(tracked,1,0);
+            SetupButton(completed,"Выполнено",delegate {filter=PageFilter.Completed; RefreshList();}); tabs.Controls.Add(completed,2,0);
+            foreach(Control button in tabs.Controls) button.Font=Design.Small;
 
             var finder=new Panel {Dock=DockStyle.Fill,BackColor=Card,Margin=new Padding(3,5,3,4)};
             finder.Paint+=delegate(object sender,PaintEventArgs e) {
@@ -359,7 +365,14 @@ namespace TarkovMinimap
             var file=Grid(1); file.BackColor=Card; file.Padding=new Padding(14);
             Rows(file,146,45,0,38,47); body.Controls.Add(file,1,0);
             file.Controls.Add(banner,0,0);
-            file.Controls.Add(Label("ЦЕЛИ ЗАДАНИЯ",caption,Gold),0,1);
+            var goalHeader=Grid(2); Rows(goalHeader,0);
+            goalHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
+            goalHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,160));
+            goalHeader.Controls.Add(Label("ЦЕЛИ ЗАДАНИЯ",caption,Gold),0,0);
+            SetupButton(finish,"Завершить",ToggleCompleted);
+            finish.ForeColor=Design.Mist;
+            goalHeader.Controls.Add(finish,1,0);
+            file.Controls.Add(goalHeader,0,1);
             objectives.Dock=DockStyle.Fill; objectives.ReadOnly=true; objectives.BorderStyle=BorderStyle.None;
             objectives.BackColor=Card; objectives.ForeColor=Paper; objectives.DetectUrls=false;
             objectives.ScrollBars=RichTextBoxScrollBars.Vertical; objectives.AccessibleName="Цели и места выполнения";
@@ -373,7 +386,7 @@ namespace TarkovMinimap
             SetupButton(track,"Отслеживать",ToggleTracking);
             primary.Controls.Add(track);
             SetupButton(resetFilters,"Сбросить фильтры",delegate {
-                onlyTracked=filterByMap=false;
+                filter=PageFilter.Open; filterByMap=false;
                 merchant=null;
                 trader.Text="Все торговцы";
                 if(search.TextLength==0) RefreshList(); else search.Clear();
@@ -462,34 +475,62 @@ namespace TarkovMinimap
         private void RefreshList()
         {
             var previous=list.SelectedItem; string term=NormalizeSearch(search.Text.Trim());
-            int matches=0,trackedMatches=0;
+            int matches=0,trackedMatches=0,doneMatches=0;
+            int index=list.SelectedIndex;
             rebuilding=true; list.BeginUpdate(); list.Items.Clear();
             foreach(var q in map.Quests.Catalog)
             {
                 if(filterByMap && !q.Objectives.Exists(o=>Array.IndexOf(o.Maps,map.Map.Key)>=0 || o.Points.ContainsKey(map.Map.Key))) continue;
                 if(merchant!=null && q.Trader!=merchant) continue;
                 if(NormalizeSearch(q.Name).IndexOf(term,StringComparison.OrdinalIgnoreCase)<0) continue;
+                if(map.Quests.Completed.Contains(q.Id))
+                {
+                    doneMatches++;
+                    if(filter==PageFilter.Completed) list.Items.Add(q);
+                    continue;
+                }
                 matches++;
                 bool active=map.Quests.Active.Contains(q.Id);
                 if(active) trackedMatches++;
-                if(!onlyTracked || active) list.Items.Add(q);
+                if(filter==PageFilter.Open || (filter==PageFilter.Tracked && active)) list.Items.Add(q);
             }
-            if(list.Items.Count>0) list.SelectedIndex=previous!=null && list.Items.Contains(previous)?list.Items.IndexOf(previous):0;
+            if(list.Items.Count>0) list.SelectedIndex=previous!=null && list.Items.Contains(previous)?list.Items.IndexOf(previous):
+                Math.Max(0,Math.Min(index,list.Items.Count-1));
             list.EndUpdate(); rebuilding=false;
             localOnly.Text=map.Map.Name;
             localOnly.BackColor=filterByMap?Design.Selection:Card;
             localOnly.ForeColor=filterByMap?Gold:Paper;
             localOnly.Glyph=filterByMap?"check":"pin";
-            all.Text="Все · "+matches;
-            tracked.Text="Отслеживаю · "+trackedMatches;
-            all.BackColor=onlyTracked?Card:Design.Selection; tracked.BackColor=onlyTracked?Design.Selection:Card;
-            all.ForeColor=onlyTracked?Muted:Gold; tracked.ForeColor=onlyTracked?Gold:Muted;
+            StyleTab(all,PageFilter.Open,"Каталог",matches);
+            StyleTab(tracked,PageFilter.Tracked,"В плане",trackedMatches);
+            StyleTab(completed,PageFilter.Completed,"Выполнено",doneMatches);
             RefreshDetails();
+        }
+
+        private void StyleTab(FieldButton button,PageFilter value,string title,int count)
+        {
+            button.Text=title+"  "+count;
+            button.BackColor=filter==value?Design.Selection:Card;
+            button.ForeColor=filter==value?Gold:Muted;
+        }
+
+        private void ToggleCompleted()
+        {
+            var q=list.SelectedItem as Quest; if(q==null) return;
+            bool restored=map.Quests.Completed.Remove(q.Id);
+            if(restored) map.Quests.Active.Add(q.Id);
+            else
+            {
+                map.Quests.Active.Remove(q.Id);
+                map.Quests.Completed.Add(q.Id);
+            }
+            if(TrackingChanged!=null) TrackingChanged(restored);
+            save(); map.Invalidate(); RefreshList();
         }
 
         private void ToggleTracking()
         {
-            var q=list.SelectedItem as Quest; if(q==null) return;
+            var q=list.SelectedItem as Quest; if(q==null || map.Quests.Completed.Contains(q.Id)) return;
             bool added=!map.Quests.Active.Remove(q.Id);
             if(added) map.Quests.Active.Add(q.Id);
             if(TrackingChanged!=null) TrackingChanged(added);
@@ -507,7 +548,8 @@ namespace TarkovMinimap
             banner.ShowQuest(q,map.Map);
             objectives.Clear(); bool local=false;
             if(q==null)
-                Append(onlyTracked && map.Quests.Active.Count==0?"Выберите задание во вкладке «Все» и нажмите «Отслеживать».":"Измените запрос или сбросьте фильтры, чтобы увидеть все задания.",Font,Muted);
+                Append(filter==PageFilter.Completed && map.Quests.Completed.Count==0?"Нажмите «Завершить» в карточке задания. Здесь его можно будет вернуть в план.":
+                    filter==PageFilter.Tracked && map.Quests.Active.Count==0?"Выберите задание во вкладке «Каталог» и нажмите «Отслеживать».":"Измените запрос или сбросьте фильтры.",Font,Muted);
             else foreach(var obj in q.Objectives)
             {
                 bool marked=obj.Points.Count>0;
@@ -522,7 +564,13 @@ namespace TarkovMinimap
             objectives.Select(0,0); objectives.ScrollToCaret();
             mapStatus.Text=q==null?"":local?(active?"Метки на карте · "+map.Map.Name:"Включите отслеживание, чтобы увидеть метки."):"На карте «"+map.Map.Name+"» нет меток задания.";
             if(active && local && !map.ShowQuests) mapStatus.Text="Кнопка «Показать на карте» включит слой заданий.";
-            track.Visible=track.Enabled=q!=null;
+            bool done=q!=null && map.Quests.Completed.Contains(q.Id);
+            finish.Visible=q!=null;
+            finish.Text=done?"Вернуть в план":"Завершить";
+            finish.Glyph=done?null:"check";
+            if(done) mapStatus.Text="Выполнено · исключено из плана рейда";
+            track.Visible=track.Enabled=q!=null && !done;
+            locate.Visible=!done;
             resetFilters.Visible=q==null;
             track.Text=active?"Снять отслеживание":"Отслеживать";
             picking=map.Extracts.Picking;

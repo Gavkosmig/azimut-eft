@@ -324,6 +324,11 @@ namespace TarkovMinimap
                 notes.Restore(lines.Length>12?lines[12]:"Tasks",lines.Length>13?lines[13]:"");
                 if(path==settingsFile && lines.Length>14) plan.Enabled=lines[14]!="0";
                 if(path==settingsFile && lines.Length>15) plan.Restore(lines[15]);
+                if(path==settingsFile && lines.Length>16)
+                {
+                    map.Quests.Completed.UnionWith(lines[16].Split(new[]{','},StringSplitOptions.RemoveEmptyEntries));
+                    map.Quests.Active.ExceptWith(map.Quests.Completed);
+                }
                 if (lines.Length > 0) mapKey = lines[0];
                 if (lines.Length > 1 && Path.IsPathRooted(lines[1])) folder = lines[1];
             }
@@ -342,7 +347,8 @@ namespace TarkovMinimap
                     map.Map.Key, folder, styles[map.Style], preferredSide.ToString(),
                     map.ShowLoot?"1":"0",map.Extracts.ShowStarts?"1":"0",string.Join(",",map.Quests.Active),
                     autoFloor?"1":"0",map.Extracts.Mode.ToString(),transparency.ToString(),((int)mouseMode).ToString(),
-                    map.ShowQuests?"1":"0",notes.State,notes.Marks,plan.Enabled?"1":"0",plan.Selection
+                    map.ShowQuests?"1":"0",notes.State,notes.Marks,plan.Enabled?"1":"0",plan.Selection,
+                    string.Join(",",map.Quests.Completed)
                 });
             }
             catch (IOException) { }
@@ -668,10 +674,11 @@ namespace TarkovMinimap
             }
             exits.Click+=delegate {choices.Show(exits,new Point(0,exits.Height));};
             SettingLabel(dialog,"РЕЙД И ЗАПИСИ",20,407,117,Design.Small,Design.Amber);
-            ButtonAt(dialog,"Отряд",20,440,179,delegate {squad.Configure(dialog);SyncPeer();}).Glyph="squad";
-            ButtonAt(dialog,"Папка снимков",209,440,181,delegate {ChooseFolder(dialog);}).Glyph="folder";
-            ButtonAt(dialog,"Новый рейд",20,485,179,delegate {NewRaid();dialog.Close();}).Glyph="focus";
-            ButtonAt(dialog,"Чёрный ящик",209,485,181,delegate {replayAction();dialog.Close();}).Glyph="replay";
+            ButtonAt(dialog,"Отряд",20,440,106,delegate {squad.Configure(dialog);SyncPeer();}).Glyph="squad";
+            ButtonAt(dialog,"Новый рейд",134,440,116,delegate {NewRaid();dialog.Close();});
+            ButtonAt(dialog,"Чёрный ящик",258,440,132,delegate {replayAction();dialog.Close();});
+            ButtonAt(dialog,"Папка снимков",20,485,179,delegate {ChooseFolder(dialog);}).Glyph="folder";
+            ButtonAt(dialog,"Удалить снимки…",209,485,181,delegate {ScreenshotCleanup.Confirm(dialog,folder);}).ForeColor=Color.FromArgb(244,157,129);
             dialog.Paint+=delegate(object sender,PaintEventArgs e) {
                 using(var rule=new Pen(Design.Line))
                 {

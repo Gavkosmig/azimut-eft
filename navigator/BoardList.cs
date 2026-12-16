@@ -8,8 +8,9 @@ namespace TarkovMinimap
 {
     internal sealed class BoardRow
     {
-        public string Title,Detail,Meta,Badge;
+        public string Title,Detail,Meta,Badge,Equipment;
         public bool Checked,Star,Selected;
+        public Color EquipmentColor=Design.Mist;
         public Action Open,Toggle;
         public int Top,Height,Heading;
         public Color Accent=Design.Mist;
@@ -47,7 +48,8 @@ namespace TarkovMinimap
                 row.Top=y;
                 row.Heading=TextRenderer.MeasureText(row.Title,Design.Strong,size,Wrap).Height;
                 int desc=String.IsNullOrEmpty(row.Detail)?0:TextRenderer.MeasureText(row.Detail,Design.Body,size,Wrap).Height+5;
-                row.Height=22+row.Heading+desc+(row.Meta==null?0:20);
+                int equipment=String.IsNullOrEmpty(row.Equipment)?0:TextRenderer.MeasureText(row.Equipment,Design.Body,size,Wrap).Height+6;
+                row.Height=22+row.Heading+desc+equipment+(row.Meta==null?0:20);
                 y+=row.Height+6;
             }
             AutoScrollMinSize=new Size(0,y);
@@ -82,10 +84,15 @@ namespace TarkovMinimap
                     TextRenderer.DrawText(g,row.Meta,Design.Small,new Rectangle(45,y,w-84,19),tint,Wrap);
                     y+=20;
                 }
-                TextRenderer.DrawText(g,row.Title,Design.Strong,new Rectangle(45,y,w-84,row.Heading+3),FieldTheme.Sand,Wrap);
+                TextRenderer.DrawText(g,row.Title,Design.Strong,new Rectangle(45,y,w-84,row.Heading+3),row.Checked && !row.Star?FieldTheme.Quiet:FieldTheme.Sand,Wrap);
                 y+=row.Heading+5;
                 if(!String.IsNullOrEmpty(row.Detail))
+                {
                     TextRenderer.DrawText(g,row.Detail,Design.Body,new Rectangle(45,y,w-84,top+row.Height-y),FieldTheme.Quiet,Wrap);
+                    if(row.Equipment!=null) y+=TextRenderer.MeasureText(row.Detail,Design.Body,new Size(w-84,16000),Wrap).Height+6;
+                }
+                if(row.Equipment!=null)
+                    TextRenderer.DrawText(g,row.Equipment,Design.Body,new Rectangle(45,y,w-84,top+row.Height-y),row.EquipmentColor,Wrap);
                 if(row.Star)
                 {
                     if(row.Checked)

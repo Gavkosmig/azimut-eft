@@ -29,6 +29,7 @@ internal static class ReleaseChecks
     }
     static void Preview(Form window,string name)
     {
+        window.FormBorderStyle=FormBorderStyle.None;
         window.StartPosition=FormStartPosition.Manual;
         window.Location=new Point(-16000,-16000);window.ShowInTaskbar=false;
         window.Show();Application.DoEvents();
@@ -68,10 +69,12 @@ internal static class ReleaseChecks
         var reload=new Shortcuts(AppFiles.Profile);
         Check(!reload.AutoUpdate && reload.Requested[0]==profile.Requested[0] && reload.Requested[2]==profile.Requested[2],"settings restart");
         Check(!Shortcuts.Allowed(Keys.A) && Shortcuts.Allowed(Keys.Control|Keys.A),"shortcut constraints");
+        CleanupChecks();
         using(var nav=new Navigator())
         {
             Preview(nav,"overlay");
             EconomyChecks(nav);
+            PlannerChecks(nav);
             var bindings=Field<Shortcuts>(nav,"shortcuts");
             Check(bindings.Active[0]==profile.Requested[0],"registered custom key");
             var other=new Shortcuts(AppFiles.Profile);
@@ -96,6 +99,12 @@ internal static class ReleaseChecks
             }
             nav.Close();
         }
+        using(var reopened=new Navigator())
+        {
+            var quests=Field<TrailMap>(reopened,"map").Quests;
+            Check(quests.Completed.Contains("5a27b75b86f7742e97191958") && !quests.Active.Overlaps(quests.Completed)
+                && quests.Active.Contains("5c0d4c12d09282029f539173"),"completed and tracked persist separately");
+        }
         var target=Path.Combine(AppFiles.Root,"trial.tmp");
         string expected=Updates.Hash(Path.Combine(AppFiles.Root,"Azimut.exe"));
         var previous=Path.Combine(AppFiles.Root,"Data","controls.txt");
@@ -104,6 +113,102 @@ internal static class ReleaseChecks
         Updates.ReplacePortable(zip,target,AppFiles.Version.ToString(3));
         Check(Updates.Hash(target)==expected && File.ReadAllText(target+".previous")=="prior app" &&
             File.ReadAllText(previous)==config,"update, backup and profile preservation");
+    }
+
+    static void CleanupChecks()
+    {
+        var folder=Directory.CreateDirectory(Path.Combine(AppFiles.Root,"shots-"+Guid.NewGuid().ToString("N")));
+        var sub=folder.CreateSubdirectory("nested");
+        var shot="2026-12-17[12-05-01]_1.4, -5, 6.png";
+        var first=Path.Combine(folder.FullName,shot);
+        var second=Path.Combine(folder.FullName,"2026-12-17_12-20-45_1, 2, 3.PNG");
+        var ignored=new[]{Path.Combine(folder.FullName,"picture.png"),Path.Combine(sub.FullName,shot),first+".bak"};
+        foreach(var file in ignored.Concat(new[]{first,second})) File.WriteAllText(file,"fixture");
+        var batch=ScreenshotCleanup.Scan(folder.FullName);
+        Check(batch.Count==2 && batch.All(ScreenshotCleanup.Unchanged),"only EFT screenshots directly inside chosen folder");
+        File.AppendAllText(second,"changed");
+        var newer=Path.Combine(folder.FullName,"2026-12-17[12-05]_9, 8, 7.png");
+        File.WriteAllText(newer,"new");
+        Check(batch.Where(ScreenshotCleanup.Unchanged).Single().FullName==first,"skip changed and newly arrived files");
+        if(Environment.GetEnvironmentVariable("AZIMUT_TEST_RECYCLE")=="1")
+        {
+            string archive;
+            Check(ScreenshotCleanup.Remove(IntPtr.Zero,batch,out archive)==1 && !File.Exists(first) && File.Exists(second) &&
+                File.Exists(newer) && ignored.All(File.Exists),"remove synthetic fixture only");
+            Check(archive==null || File.ReadAllText(Path.Combine(archive,shot))=="fixture",
+                archive==null?"Windows recycle bin confirmed":"recoverable local fallback");
+        }
+    }
+
+    static void PlannerChecks(Navigator nav)
+    {
+        const string fishing="5a27b75b86f7742e97191958",peace="5c0d4c12d09282029f539173",street="65734c186dc1e402c80dc19e";
+        var m=Field<TrailMap>(nav,"map");
+        var notes=Field<RaidNotes>(nav,"notes");
+        var locations=Field<List<MapData>>(nav,"locations");
+        var plan=m.Plan;
+        var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+        Action save=delegate {typeof(Navigator).GetMethod("SaveSettings",flags).Invoke(nav,null);};
+        Action<MapData> select=map=>typeof(Navigator).GetMethod("SelectMap",flags).Invoke(nav,new object[]{map});
+        m.Quests.Active.Add("63966fe7ea74a47c2d3fc0e6");
+        select(locations.Find(l=>l.Key=="woods"));
+        Check(plan.Supplies.Single(s=>s.Kind=="plant").Qty==2,"two stash objectives combine quantities despite extra spaces");
+        m.Quests.Active.Clear();
+        m.Quests.Active.UnionWith(new[]{street,peace,fishing});
+        select(locations.Find(l=>l.Key=="streets-of-tarkov"));
+        var pieces=plan.Supplies.Where(s=>s.Sources.Contains("Стиляги")).ToList();
+        Check(pieces.Count==4 && pieces.Count(p=>p.Kind=="gear")==2 && pieces.Select(p=>p.Id).Distinct().Count()==4,
+            "both required slots, independent wear and stash checks for identical items");
+        select(locations.Find(l=>l.Key=="shoreline"));
+        Check(plan.Supplies.Count(s=>s.Kind=="gear")==2 && plan.Supplies.Count(s=>s.Kind=="plant")==2 &&
+            plan.Pending.Any(s=>s.Equipment!=null && s.Equipment.Contains("Заложить")) &&
+            plan.Unplaced.Any(s=>s.Equipment!=null && s.Equipment.Contains("Шлем UNTAR")),"map-specific equipment and pending targets");
+        m.Extracts.SetStart(m.Map,m.Map.Position(-330,380),true);
+        save();
+        using(var board=new RaidBoard(m,notes,locations,Field<List<FloorPlan>>(nav,"floors"),select,delegate{},save))
+        {
+            typeof(Navigator).GetField("board",flags).SetValue(nav,board);
+            board.WindowState=FormWindowState.Normal;
+            board.Size=new Size(1030,760);
+            Preview(board,"route");
+            Check(plan.Stops.Any(s=>s.Equipment!=null && s.Equipment.Contains("Заложить")),"equipment on routed stops");
+            Field<FieldButton>(board,"packing").PerformClick();
+            var list=Field<BoardList>(board,"list");
+            var rows=Field<List<BoardRow>>(list,"rows");
+            rows[0].Open();
+            rows[2].Open();
+            Preview(board,"packing");
+            Check(plan.Stops.Count(s=>s.Packed)==1 && !plan.Unplaced.Any(s=>s.Packed),"route tracks checklist for exact objective");
+            Field<FieldButton>(board,"missing").PerformClick();
+            Check(Field<List<BoardRow>>(list,"rows").Count==rows.Count-2,"remaining supplies toggle");
+            Field<FieldButton>(board,"toRoute").PerformClick();
+            Check(Field<int>(board,"tab")==0,"back to route");
+            Preview(board,"route-packed");
+            var stop=plan.Stops.First(s=>s.Equipment!=null && s.Mark==fishing+":1");
+            plan.Complete(stop);
+            Check(plan.Supplies.Count(s=>s.Kind=="plant")==1 && plan.Supplies.Count(s=>s.Kind=="gear")==2,"only finished objective removed");
+            notes.Toggle(stop.Mark);
+        }
+        using(var journal=new QuestWindow(m,locations,save))
+        {
+            journal.TrackingChanged+=notes.Reload;
+            journal.Size=journal.MinimumSize;
+            Field<TextBox>(journal,"search").Text="Рыболовные снасти";
+            Preview(journal,"journal");
+            Check(Field<RichTextBox>(journal,"objectives").Text.Contains("Мультитул"),"journal renders quest objectives");
+            var finish=Field<FieldButton>(journal,"finish");
+            finish.PerformClick();
+            Check(m.Quests.Completed.Contains(fishing) && !m.Quests.Active.Contains(fishing) &&
+                !plan.Supplies.Any(s=>s.Kind=="plant") && !plan.Stops.Any(s=>s.Title=="Рыболовные снасти"),"finish clears route and supplies");
+            Field<FieldButton>(journal,"completed").PerformClick();
+            Preview(journal,"completed");
+            Check(Field<ListBox>(journal,"list").Items.Count==1,"completed tab");
+            finish.PerformClick();
+            Check(!m.Quests.Completed.Contains(fishing) && m.Quests.Active.Contains(fishing) &&
+                plan.Supplies.Count(s=>s.Kind=="plant")==2,"restore into plan");
+            Field<FieldButton>(journal,"tracked").PerformClick();
+            finish.PerformClick();
+        }
     }
 
     static void EconomyChecks(Navigator nav)

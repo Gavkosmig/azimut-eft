@@ -17,6 +17,10 @@ namespace TarkovMinimap
         private readonly Action<MapData> select;
         private readonly ContextMenuStrip menu=new ContextMenuStrip {Renderer=new FieldMenu(),Font=Design.Body};
         private readonly FieldButton place,spawn,overview,follow,monitor,journal,route,exit,economy;
+        private readonly FieldButton packing,missing,rooms,toRoute;
+        private readonly Panel progress=new Panel {BackColor=Design.Line};
+        private readonly Panel filled=new Panel {BackColor=Design.Mist};
+        private bool missingOnly;
         private EconomyWindow ledger;
         private readonly FieldButton[] tabs=new FieldButton[5];
         private readonly Label status=Caption(Design.Mono,Design.Mist),summary=Caption(Design.Head,FieldTheme.Sand),
@@ -62,6 +66,15 @@ namespace TarkovMinimap
             source.Market.Changed+=EconomyChanged;
             route=Button("",null,delegate {plan.Enabled=!plan.Enabled;save();});
             exit=Button("",null,ExitMenu);exit.Dropdown=true;
+            packing=Button("",null,delegate {OpenTab(1);});
+            packing.ForeColor=Design.Mist;
+            missing=Button("",null,delegate {missingOnly=!missingOnly;Fill(true);});
+            rooms=Button("+ Комната",null,delegate {OpenTab(2);});
+            toRoute=Button("К маршруту","pin",delegate {OpenTab(0);});
+            toRoute.BackColor=Design.Amber;
+            progress.Controls.Add(filled);
+            progress.SizeChanged+=delegate {UpdateProgress();};
+            Controls.Add(progress);
             string[] names={"Маршрут","Сборы","Легенда","Подбор карты","Поиск лута"};
             for(int i=0;i<tabs.Length;i++)
             {
@@ -118,13 +131,18 @@ namespace TarkovMinimap
             int half=(width-6)/2;
             tabs[3].SetBounds(sidebar,110,half,34);
             tabs[4].SetBounds(sidebar+half+6,110,width-half-6,34);
-            summary.SetBounds(sidebar+2,151,width-4,32);
+            summary.SetBounds(sidebar+2,151,width-(tab<=1?132:4),32);
+            packing.SetBounds(w-140,151,124,32);
+            missing.Bounds=packing.Bounds;
+            progress.SetBounds(sidebar+2,222,width-4,4);
             finder.SetBounds(sidebar,151,width,34);
-            sub.SetBounds(sidebar+2,184,width-4,43);
+            sub.SetBounds(sidebar+2,184,width-4,tab==1?34:43);
             list.SetBounds(sidebar,232,width,h-347);
             hint.SetBounds(sidebar+2,list.Bottom+4,width-4,52);
             route.SetBounds(sidebar,h-53,Math.Min(150,width/2-6),37);
             exit.SetBounds(route.Right+8,h-53,w-16-route.Right-8,37);
+            rooms.Bounds=route.Bounds;
+            toRoute.Bounds=exit.Bounds;
             nextSpot.SetBounds(route.Left,route.Top,route.Width,route.Height);
             allSpots.SetBounds(exit.Left,exit.Top,exit.Width,exit.Height);
             Invalidate();
@@ -223,6 +241,31 @@ namespace TarkovMinimap
             if(!room && !source.ShowQuests){source.ShowQuests=true;save();}
             view.FocusPoints(points,room);
         }
+        private void UpdateProgress()
+        {
+            int total=plan.Supplies.Count,readyCount=plan.Supplies.Count(s=>notes.Checked(s.Id));
+            filled.SetBounds(0,0,total==0?0:progress.Width*readyCount/total,progress.Height);
+            packing.Text=total==0?"К сборам":"Сборы  "+readyCount+" / "+total;
+            if(tab!=1) return;
+            summary.Text=total==0?"Сборы":readyCount==total?"Всё собрано":"Собрано  "+readyCount+" / "+total;
+            sub.Text=total==0?"Добавьте задание или комнату в план.":
+                readyCount==total?"Список готов. Проверьте маршрут и выход.":"Осталось позиций: "+(total-readyCount)+"   ·   "+source.Map.Name;
+            missing.Text=missingOnly?"Показать всё":"Что осталось";
+            missing.BackColor=missingOnly?Design.Selection:FieldTheme.Surface;
+            missing.ForeColor=missingOnly?Design.Amber:FieldTheme.Sand;
+        }
+
+        private static BoardRow ObjectiveRow(RaidPlan.Stop stop)
+        {
+            var row=new BoardRow {Title=stop.Title,Detail=stop.Detail};
+            if(stop.Equipment==null) return row;
+            row.EquipmentColor=stop.Packed?Design.Mist:Design.Amber;
+            if(stop.Required.Count==1 && stop.Detail.Contains(stop.Required[0].Name))
+                row.Equipment=stop.Packed?"Собрано":"Нужно взять с собой";
+            else row.Equipment=(stop.Packed?"Собрано  ·  ":"")+stop.Equipment;
+            return row;
+        }
+
         private void Fill(bool reset)
         {
             for(int i=0;i<tabs.Length;i++)
@@ -230,7 +273,7 @@ namespace TarkovMinimap
                 tabs[i].BackColor=tab==i?Design.Selection:FieldTheme.Surface;
                 tabs[i].ForeColor=tab==i?Design.Amber:FieldTheme.Quiet;
             }
-            route.Text=plan.Enabled?"Маршрут вкл.":"Маршрут выкл.";
+            route.Text=plan.Enabled?"Скрыть линию":"Показать линию";
             route.BackColor=plan.Enabled?Design.Selection:FieldTheme.Surface;
             route.ForeColor=plan.Enabled?Design.Amber:FieldTheme.Quiet;
             exit.Text=plan.ChosenExit??(source.Extracts.Mode==2?"Выходы скрыты":"Выход · авто");
@@ -239,21 +282,31 @@ namespace TarkovMinimap
             summary.Visible=tab!=4;
             finder.Visible=tab==4;
             nextSpot.Visible=allSpots.Visible=tab==4 && source.SearchItem!=null;
-            route.Visible=exit.Visible=tab!=4 || source.SearchItem==null;
+            route.Visible=exit.Visible=tab!=1 && (tab!=4 || source.SearchItem==null);
+            packing.Visible=tab==0;
+            rooms.Visible=toRoute.Visible=tab==1;
+            progress.Visible=missing.Visible=tab==1 && plan.Supplies.Count>0;
+            summary.Width=list.Width-(tab<=1?132:4);
+            sub.Height=tab==1?34:43;
+            UpdateProgress();
             if(tab==3) FillRanking(rows);
             if(tab==4) FillSearch(rows);
             if(tab==0)
             {
-                summary.Text=plan.Origin.HasValue?String.Format("{0} м  /  точек {1}",Math.Round(plan.Length),plan.Stops.Count):"Точка старта";
-                sub.Text=plan.Warning.Length>0?plan.Warning:"Расстояние по прямой. Проверьте доступность выхода в рейде.";
-                hint.Text="Нажмите на строку для приближения, на галочку справа — для завершения. Линия не учитывает стены.";
+                summary.Text=plan.Origin.HasValue?String.Format("{0} м  ·  точек {1}",Math.Round(plan.Length),plan.Stops.Count):"Точка старта";
+                sub.Text=plan.Warning.Length>0?plan.Warning:"По прямой, без учёта стен. Проверьте выход в игре.";
+                hint.Text="Нажмите на точку, чтобы найти её на карте. Галочка завершает цель и обновляет маршрут.";
                 int number=0;
                 foreach(var stop in plan.Stops)
                 {
                     var s=stop;
-                    var row=new BoardRow {Badge=(++number).ToString(),Title=s.Title,Detail=s.Detail,
-                        Meta=Math.Round(s.Leg)+" м"+(s.Choices!=null && s.Choices.Count>1?"   ·   вариантов "+s.Choices.Count:""),
-                        Accent=s.Exit?Design.Mist:Design.Amber,Open=delegate {Focus(new List<PointF>{s.At},s.Room);}};
+                    var row=ObjectiveRow(s);
+                    row.Badge=(++number).ToString();
+                    string distance=number>1 && s.Leg<0.5?"здесь же":Math.Round(s.Leg)+" м";
+                    row.Meta=(s.Exit?"ВЫХОД":number==1?"ДАЛЕЕ":s.Room?"КОМНАТА":"ЦЕЛЬ")+"   ·   "+distance+
+                        (s.Choices!=null && s.Choices.Count>1?"   ·   вариантов "+s.Choices.Count:"");
+                    row.Accent=s.Exit?Design.Mist:Design.Amber;
+                    row.Open=delegate {Focus(new List<PointF>{s.At},s.Room);};
                     if(!s.Exit) row.Toggle=delegate {plan.Complete(s); if(s.Room) save();};
                     rows.Add(row);
                 }
@@ -264,29 +317,44 @@ namespace TarkovMinimap
                     foreach(var pending in plan.Pending)
                     {
                         var point=pending;
-                        rows.Add(new BoardRow {Title=point.Title,Detail=point.Detail,Meta="В ПЛАНЕ",Open=delegate {Focus(point.Choices,point.Room);}});
+                        var row=ObjectiveRow(point);
+                        row.Meta="В ПЛАНЕ";
+                        row.Open=delegate {Focus(point.Choices,point.Room);};
+                        rows.Add(row);
                     }
                 }
                 if(!plan.Stops.Any(s=>!s.Exit) && plan.Pending.Count==0)
-                    rows.Add(new BoardRow {Title="Добавить остановку",Badge="+",Detail="Выберите комнаты в легенде или включите отслеживание заданий.",
-                        Open=delegate {tab=2;Fill(true);}});
-                foreach(string title in plan.Unplaced)
-                    rows.Add(new BoardRow {Title="Без точной метки",Detail=title,Accent=FieldTheme.Quiet});
+                {
+                    rows.Add(new BoardRow {Title="Выбрать задания",Badge="+",Detail="В журнале нажмите «Отслеживать».",Open=journal.PerformClick});
+                    rows.Add(new BoardRow {Title="Добавить комнату",Badge="+",Detail="Выберите дверь в легенде. Ключ появится в сборах.",Open=delegate {OpenTab(2);}});
+                }
+                foreach(var objective in plan.Unplaced)
+                {
+                    var goal=objective;
+                    var row=ObjectiveRow(goal);
+                    row.Meta="БЕЗ ТОЧНОЙ МЕТКИ";
+                    row.Toggle=delegate {plan.Complete(goal);};
+                    row.Open=delegate {if(goal.Equipment==null) journal.PerformClick();else OpenTab(1);};
+                    row.Accent=FieldTheme.Quiet;
+                    rows.Add(row);
+                }
             }
             if(tab==1)
             {
-                summary.Text="Собрано  "+plan.Supplies.Count(s=>notes.Checked(s.Id))+" / "+plan.Supplies.Count;
-                sub.Text="По выбранным комнатам и незавершённым заданиям. Данные по требованиям могут быть неполными.";
-                hint.Text="Отметьте, что уже взяли. Ключи синхронизируются со списком под миникартой. Прогресс сохраняется.";
+                hint.Text="Нажмите на вещь, чтобы отметить её. Условия заданий стоит сверить в игре.";
                 foreach(var item in plan.Supplies)
                 {
                     var supply=item;
-                    string kind=supply.Kind=="key"?"КЛЮЧ":supply.Kind=="gear"?"ЭКИПИРОВКА":supply.Kind=="quest"?"ПО ЗАДАНИЮ":"ВЗЯТЬ С СОБОЙ";
+                    bool taken=notes.Checked(supply.Id);
+                    if(missingOnly && taken) continue;
+                    string kind=supply.Action.ToUpperInvariant();
+                    if(supply.Name.Contains(" / ")) kind+="  ·  НА ВЫБОР";
                     Action toggle=delegate {notes.Toggle(supply.Id);};
-                    rows.Add(new BoardRow {Badge=supply.Qty+"×",Title=supply.Name,Meta=kind,Detail=String.Join(", ",supply.Sources),
-                        Toggle=toggle,Open=toggle,Checked=notes.Checked(supply.Id),Accent=supply.Kind=="key"?Design.Amber:Design.Mist});
+                    rows.Add(new BoardRow {Badge=supply.Kind=="key"?"key":supply.Qty+"×",Title=supply.Name,Meta=kind,Detail=String.Join(", ",supply.Sources),
+                        Toggle=toggle,Open=toggle,Checked=taken,Accent=supply.Kind=="plant"?Design.Amber:supply.Kind=="gear"?Design.Mist:Color.FromArgb(174,194,228)});
                 }
-                if(rows.Count==0) rows.Add(new BoardRow {Title="Нет известных требований",Detail="Выберите задания или добавьте комнаты из легенды. Сверьте условия в журнале."});
+                if(plan.Supplies.Count==0) rows.Add(new BoardRow {Title="Выбрать задания",Badge="+",Detail="Включите отслеживание в журнале. Известные требования для этой карты появятся здесь.",Open=journal.PerformClick});
+                else if(rows.Count==0) rows.Add(new BoardRow {Title="Все позиции отмечены",Detail="Показать собранные вещи",Open=missing.PerformClick});
             }
             if(tab==2)
             {
